@@ -1,0 +1,2 @@
+# Place bundled videos here if importing directly into TypeScript/React components.
+# For drop-in static media without rebuilding, use public/media-assets/hero/ or public/media-assets/events/.

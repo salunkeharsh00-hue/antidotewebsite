@@ -1,0 +1,2 @@
+# Place bundled images here if importing directly into TypeScript/React components.
+# For drop-in static media without rebuilding, use public/media-assets/.

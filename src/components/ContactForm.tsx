@@ -1,0 +1,303 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Mail, Send } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
+
+export type InquiryType =
+  | 'Event Management'
+  | 'Sponsorship'
+  | 'Brand Collaboration'
+  | 'Artist Collaboration'
+  | 'College Events'
+  | 'Campus Ambassador'
+  | 'Other';
+
+const INQUIRY_OPTIONS: InquiryType[] = [
+  'Event Management',
+  'Sponsorship',
+  'Brand Collaboration',
+  'Artist Collaboration',
+  'College Events',
+  'Campus Ambassador',
+  'Other',
+];
+
+interface ContactFormProps {
+  defaultInterest?: InquiryType;
+  formContext?: string;
+}
+
+interface FormValues {
+  fullName: string;
+  email: string;
+  phone: string;
+  company: string;
+  interest: InquiryType;
+  details: string;
+}
+
+type SubmissionState =
+  | { status: 'idle' }
+  | { status: 'submitting' }
+  | { status: 'submitted' }
+  | { status: 'unconfigured'; mailtoHref: string }
+  | { status: 'error'; message: string };
+
+export function ContactForm({
+  defaultInterest = 'Event Management',
+  formContext = 'General Contact',
+}: ContactFormProps) {
+  const [values, setValues] = useState<FormValues>({
+    fullName: '',
+    email: '',
+    phone: '',
+    company: '',
+    interest: defaultInterest,
+    details: '',
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
+  const [submission, setSubmission] = useState<SubmissionState>({ status: 'idle' });
+
+  useEffect(() => {
+    setValues((prev) => ({ ...prev, interest: defaultInterest }));
+  }, [defaultInterest]);
+
+  const validate = (): boolean => {
+    const nextErrors: Partial<Record<keyof FormValues, string>> = {};
+    if (!values.fullName.trim() || values.fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    const digitsOnly = values.phone.replace(/\D/g, '');
+    if (digitsOnly.length < 10) {
+      nextErrors.phone = 'Please enter a valid 10-digit phone number.';
+    }
+    if (!values.details.trim() || values.details.trim().length < 10) {
+      nextErrors.details = 'Please share a brief overview (at least 10 characters).';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `[Antidote Website · ${formContext}] ${values.interest} — ${values.fullName}`
+    );
+    const body = encodeURIComponent(
+      `Full Name: ${values.fullName}\nEmail: ${values.email}\nPhone: ${values.phone}\nCompany / Brand: ${
+        values.company || 'N/A'
+      }\nInterested In: ${values.interest}\n\nDetails:\n${values.details}`
+    );
+    return `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const endpoint = siteConfig.formBackend.endpointUrl.trim();
+    if (!endpoint) {
+      setSubmission({ status: 'unconfigured', mailtoHref: buildMailtoHref() });
+      return;
+    }
+
+    setSubmission({ status: 'submitting' });
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          source: formContext,
+          ...values,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`Submission failed (${response.status})`);
+      }
+      setSubmission({ status: 'submitted' });
+      setValues({
+        fullName: '',
+        email: '',
+        phone: '',
+        company: '',
+        interest: defaultInterest,
+        details: '',
+      });
+    } catch (err) {
+      setSubmission({
+        status: 'error',
+        message:
+          err instanceof Error
+            ? err.message
+            : 'Unable to submit form right now. Please try again or email us directly.',
+      });
+    }
+  };
+
+  const inputClass =
+    'w-full bg-[#080808] border border-[#242424] focus:border-[#E63946] outline-none px-4 py-3.5 text-sm text-[#F5F2EC] placeholder:text-[#858585]/60 transition-colors';
+  const labelClass = 'block font-mono text-[11px] uppercase tracking-[0.18em] text-[#858585] mb-2';
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor={`${formContext}-fullName`} className={labelClass}>
+            Full Name *
+          </label>
+          <input
+            id={`${formContext}-fullName`}
+            type="text"
+            value={values.fullName}
+            onChange={(e) => setValues({ ...values, fullName: e.target.value })}
+            placeholder="Your full name"
+            className={inputClass}
+          />
+          {errors.fullName && (
+            <p className="mt-1.5 text-xs text-[#E63946]">{errors.fullName}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor={`${formContext}-email`} className={labelClass}>
+            Email Address *
+          </label>
+          <input
+            id={`${formContext}-email`}
+            type="email"
+            value={values.email}
+            onChange={(e) => setValues({ ...values, email: e.target.value })}
+            placeholder="you@brand.com"
+            className={inputClass}
+          />
+          {errors.email && <p className="mt-1.5 text-xs text-[#E63946]">{errors.email}</p>}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor={`${formContext}-phone`} className={labelClass}>
+            Phone Number *
+          </label>
+          <input
+            id={`${formContext}-phone`}
+            type="tel"
+            value={values.phone}
+            onChange={(e) => setValues({ ...values, phone: e.target.value })}
+            placeholder="+91 98XXX XXXXX"
+            className={inputClass}
+          />
+          {errors.phone && <p className="mt-1.5 text-xs text-[#E63946]">{errors.phone}</p>}
+        </div>
+
+        <div>
+          <label htmlFor={`${formContext}-company`} className={labelClass}>
+            Company / Brand Name
+          </label>
+          <input
+            id={`${formContext}-company`}
+            type="text"
+            value={values.company}
+            onChange={(e) => setValues({ ...values, company: e.target.value })}
+            placeholder="Brand, College, or Agency (optional)"
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor={`${formContext}-interest`} className={labelClass}>
+          I&apos;m interested in *
+        </label>
+        <select
+          id={`${formContext}-interest`}
+          value={values.interest}
+          onChange={(e) => setValues({ ...values, interest: e.target.value as InquiryType })}
+          className={`${inputClass} cursor-pointer`}
+        >
+          {INQUIRY_OPTIONS.map((option) => (
+            <option key={option} value={option} className="bg-[#080808] text-[#F5F2EC]">
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor={`${formContext}-details`} className={labelClass}>
+          Event / Collaboration Details *
+        </label>
+        <textarea
+          id={`${formContext}-details`}
+          rows={4}
+          value={values.details}
+          onChange={(e) => setValues({ ...values, details: e.target.value })}
+          placeholder="Tell us about your event vision, timeline, sponsorship goals, or collaboration idea..."
+          className={`${inputClass} resize-y`}
+        />
+        {errors.details && <p className="mt-1.5 text-xs text-[#E63946]">{errors.details}</p>}
+      </div>
+
+      <button
+        type="submit"
+        disabled={submission.status === 'submitting'}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#E63946] hover:bg-[#c92a37] disabled:opacity-60 text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] px-8 py-4 transition-colors cursor-pointer"
+      >
+        {submission.status === 'submitting' ? 'SENDING...' : 'SEND INQUIRY'}
+        <Send className="w-3.5 h-3.5" />
+      </button>
+
+      {submission.status === 'submitted' && (
+        <div className="p-4 border border-emerald-500/40 bg-emerald-950/30 flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="text-sm">
+            <p className="font-semibold text-[#F5F2EC]">Inquiry sent successfully.</p>
+            <p className="text-[#858585] mt-0.5">
+              Thank you for reaching out to Antidote Entertainment. Our team will review your brief
+              and respond shortly.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {submission.status === 'unconfigured' && (
+        <div className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
+            <div className="text-sm space-y-1">
+              <p className="font-semibold text-[#F5F2EC]">
+                Validation passed — Form endpoint not yet connected
+              </p>
+              <p className="text-[#858585]">
+                No live form backend URL is configured in{' '}
+                <code className="text-[#F5F2EC]">src/data/siteConfig.ts</code> yet, so this
+                submission was not saved to a server. Connect Formspree/Web3Forms/your API in{' '}
+                <code className="text-[#F5F2EC]">siteConfig.formBackend.endpointUrl</code>, or send
+                your validated inquiry directly via email now:
+              </p>
+            </div>
+          </div>
+          <a
+            href={submission.mailtoHref}
+            className="inline-flex items-center gap-2 border border-[#E63946] text-[#F5F2EC] hover:bg-[#E63946] px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            Send via Email Client
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      )}
+
+      {submission.status === 'error' && (
+        <div className="p-4 border border-[#E63946] bg-[#E63946]/10 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
+          <p className="text-sm text-[#F5F2EC]">{submission.message}</p>
+        </div>
+      )}
+    </form>
+  );
+}

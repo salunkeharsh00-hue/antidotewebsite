@@ -1,0 +1,6 @@
+Drop event cover.webp, gallery-1.webp, gallery-2.webp, highlight.mp4 in subfolders:
+- rangrezia/
+- garba-jalsa/
+- freshers/
+- nightlife/
+- campus/

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080808;
+  --color-charcoal: #151515;
+  --color-bone: #F5F2EC;
+  --color-electric: #E63946;
+  --color-ash: #858585;
+  --color-hairline: #242424;
+
+  --font-display: "Oswald", "Syne", system-ui, sans-serif;
+  --font-editorial: "Syne", "Oswald", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080808;
+    color: #F5F2EC;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080808;
+    color: #F5F2EC;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: #E63946;
+    color: #F5F2EC;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle film grain overlay for hero & editorial banners */
+.film-grain {
+  background-image: radial-gradient(rgba(245, 242, 236, 0.08) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #242424;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E63946;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

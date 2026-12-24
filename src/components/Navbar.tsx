@@ -1,0 +1,205 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { Menu, X, ArrowUpRight, Instagram } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 36);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  const handleNavClick = (path: string) => {
+    setMobileOpen(false);
+    if (path === '/#contact') {
+      if (location.pathname === '/') {
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        navigate('/#contact');
+      }
+      return;
+    }
+    navigate(path);
+  };
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#242424]'
+            : 'bg-gradient-to-b from-[#080808]/85 to-transparent border-b border-transparent'
+        }`}
+      >
+        {/* Top reading progress hairline */}
+        <motion.div
+          className="h-[2px] bg-[#E63946] origin-left"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
+
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-18 sm:h-20 flex items-center justify-between gap-4">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-3 group shrink-0"
+            aria-label="Antidote Entertainment Home"
+          >
+            {!logoFailed ? (
+              <img
+                src={siteConfig.media.markSrc}
+                alt="Antidote Entertainment mark"
+                onError={() => setLogoFailed(true)}
+                className="w-8 h-8 object-contain border border-[#242424] group-hover:border-[#E63946] transition-colors"
+              />
+            ) : (
+              <span className="w-8 h-8 bg-[#E63946] text-[#F5F2EC] font-display font-bold text-lg flex items-center justify-center">
+                A
+              </span>
+            )}
+            <div className="leading-none">
+              <span className="block font-display text-base sm:text-lg font-bold tracking-[0.12em] uppercase text-[#F5F2EC]">
+                ANTIDOTE
+              </span>
+              <span className="block font-mono text-[9px] tracking-[0.26em] uppercase text-[#858585] group-hover:text-[#E63946] transition-colors">
+                ENTERTAINMENT
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
+            {siteConfig.navigation.map((item) => {
+              const isActive =
+                item.path === '/'
+                  ? location.pathname === '/' && location.hash !== '#contact'
+                  : item.path === '/#contact'
+                  ? location.pathname === '/' && location.hash === '#contact'
+                  : location.pathname.startsWith(item.path);
+
+              return (
+                <button
+                  key={item.path}
+                  type="button"
+                  onClick={() => handleNavClick(item.path)}
+                  className={`font-mono text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer relative py-1 ${
+                    isActive ? 'text-[#F5F2EC]' : 'text-[#858585] hover:text-[#F5F2EC]'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#E63946]" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleNavClick('/#contact')}
+              className="hidden sm:inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.15em] px-4 py-2.5 transition-colors cursor-pointer"
+            >
+              LET&apos;S COLLABORATE
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="xl:hidden p-2.5 border border-[#242424] bg-[#151515]/80 text-[#F5F2EC] hover:border-[#E63946] transition-colors cursor-pointer"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="fixed inset-0 z-30 bg-[#080808] pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto xl:hidden"
+          >
+            <nav className="flex flex-col border-t border-[#242424]" aria-label="Mobile navigation">
+              {siteConfig.navigation.map((item, idx) => (
+                <motion.button
+                  key={item.path}
+                  type="button"
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04 * idx }}
+                  onClick={() => handleNavClick(item.path)}
+                  className="flex items-center justify-between py-4 border-b border-[#242424] text-left group cursor-pointer"
+                >
+                  <span className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-xs text-[#858585] group-hover:text-[#E63946]">
+                    0{idx + 1}
+                  </span>
+                </motion.button>
+              ))}
+            </nav>
+
+            <div className="pt-8 space-y-5">
+              <button
+                type="button"
+                onClick={() => handleNavClick('/#contact')}
+                className="w-full flex items-center justify-center gap-2 bg-[#E63946] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] py-4 cursor-pointer"
+              >
+                LET&apos;S COLLABORATE <ArrowUpRight className="w-4 h-4" />
+              </button>
+              <div className="flex items-center justify-between text-xs font-mono text-[#858585]">
+                <span>{siteConfig.city}</span>
+                <a
+                  href={siteConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#F5F2EC] hover:text-[#E63946]"
+                >
+                  <Instagram className="w-4 h-4" /> {siteConfig.instagramHandle}
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
