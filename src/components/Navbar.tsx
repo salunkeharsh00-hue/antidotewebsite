@@ -32,11 +32,16 @@ export function Navbar() {
   }, [location.pathname, location.hash]);
 
   const handleLogoClick = () => {
-    if (window.matchMedia('(min-width: 1024px)').matches) {
+    setMobileOpen(false);
+    if (window.matchMedia('(min-width: 1280px)').matches) {
       setBrandStoryOpen(true);
       return;
     }
-    navigate('/');
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+    }
   };
 
   useEffect(() => {
