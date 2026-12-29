@@ -310,11 +310,15 @@ export function ContactForm({
             <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
             <div className="text-sm space-y-1">
               <p className="font-semibold text-[#F5F2EC]">
-                Validation passed — Form endpoint not yet connected
+                Backend configuration required
               </p>
               <p className="text-[#858585]">
-                The server credentials are not configured, so this inquiry was not saved. Configure
-                the backend environment variables in Vercel, or send your validated inquiry
+                This inquiry was not saved because backend credentials are missing. Set{' '}
+                <code className="text-[#F5F2EC]">
+                  SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, CONTACT_FROM_EMAIL
+                </code>{' '}
+                in <code className="text-[#F5F2EC]">.env.local</code> for local development or
+                Vercel for the deployed site. Restart Vite after local changes, or send your inquiry
                 directly via email now:
               </p>
             </div>
