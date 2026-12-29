@@ -89,7 +89,12 @@ export function Footer() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#E63946] shrink-0 mt-0.5" />
-                  <span>{siteConfig.contact.phone}</span>
+                  <a
+                    href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
+                    className="hover:text-[#E63946] transition-colors"
+                  >
+                    {siteConfig.contact.phone}
+                  </a>
                 </li>
               </ul>
             </div>

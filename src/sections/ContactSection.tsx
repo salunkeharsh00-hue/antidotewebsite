@@ -83,9 +83,12 @@ export function ContactSection() {
                     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#858585]">
                       BUSINESS PHONE
                     </p>
-                    <p className="text-sm sm:text-base text-[#F5F2EC] mt-0.5">
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`}
+                      className="text-sm sm:text-base text-[#F5F2EC] mt-0.5 hover:text-[#E63946] transition-colors"
+                    >
                       {siteConfig.contact.phone}
-                    </p>
+                    </a>
                   </div>
                 </div>
 

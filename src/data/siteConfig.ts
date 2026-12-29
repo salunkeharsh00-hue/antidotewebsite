@@ -21,7 +21,7 @@ export const siteConfig = {
   contact: {
     email: 'antidotentertainment@gmail.com',
     emailIsPlaceholderNote: 'Observed on official Instagram graphic — verify or update before launch',
-    phone: '+91 [ADD BUSINESS PHONE]',
+    phone: '+91 96040 19876',
     whatsappCommunityUrl: 'https://www.instagram.com/antidotentertainment/',
     officeHours: 'Mon – Sat · 11:00 AM – 8:00 PM IST',
     addressLine: 'Pune, Maharashtra, India (Add studio/office street address)',
