@@ -14,12 +14,14 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#242424]">
             {/* Brand */}
             <div className="md:col-span-5 space-y-5">
-              <div>
-                <p className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#F5F2EC]">
-                  ANTIDOTE ENTERTAINMENT
-                </p>
+              <div className="space-y-3">
+                <img
+                  src={siteConfig.media.logoWhiteSrc}
+                  alt="Antidote Entertainment"
+                  className="h-24 sm:h-28 w-auto object-contain"
+                />
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946] mt-1">
-                  WE DON&apos;T JUST HOST EVENTS. WE CREATE CULTURE.
+                  WE ARE THE CURE FOR YOUR PARTY ILLNESS.
                 </p>
               </div>
               <p className="text-sm text-[#858585] max-w-md leading-relaxed">

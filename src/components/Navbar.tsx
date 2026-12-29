@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Instagram } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { BrandStoryModal } from './BrandStoryModal';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [brandStoryOpen, setBrandStoryOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -28,6 +30,14 @@ export function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname, location.hash]);
+
+  const handleLogoClick = () => {
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      setBrandStoryOpen(true);
+      return;
+    }
+    navigate('/');
+  };
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
@@ -67,32 +77,34 @@ export function Navbar() {
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-18 sm:h-20 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 group shrink-0"
-            aria-label="Antidote Entertainment Home"
+          <button
+            type="button"
+            onClick={handleLogoClick}
+            className="flex items-center gap-2.5 group shrink-0"
+            aria-label="Open Antidote brand story"
           >
             {!logoFailed ? (
               <img
-                src={siteConfig.media.markSrc}
-                alt="Antidote Entertainment mark"
+                src={siteConfig.media.markWhiteSrc}
+                alt=""
+                aria-hidden="true"
                 onError={() => setLogoFailed(true)}
-                className="w-8 h-8 object-contain border border-[#242424] group-hover:border-[#E63946] transition-colors"
+                className="h-12 w-12 sm:h-16 sm:w-16 object-contain transition-opacity group-hover:opacity-90"
               />
             ) : (
-              <span className="w-8 h-8 bg-[#E63946] text-[#F5F2EC] font-display font-bold text-lg flex items-center justify-center">
+              <span className="h-12 w-12 sm:h-16 sm:w-16 border border-[#242424] bg-[#151515] text-[#F5F2EC] font-display font-bold text-lg flex items-center justify-center">
                 A
               </span>
             )}
-            <div className="leading-none">
-              <span className="block font-display text-base sm:text-lg font-bold tracking-[0.12em] uppercase text-[#F5F2EC]">
+            <span className="text-left leading-none">
+              <span className="block font-display text-base sm:text-lg font-bold tracking-[0.12em] text-[#F5F2EC]">
                 ANTIDOTE
               </span>
-              <span className="block font-mono text-[9px] tracking-[0.26em] uppercase text-[#858585] group-hover:text-[#E63946] transition-colors">
+              <span className="block mt-1 font-mono text-[8px] sm:text-[9px] tracking-[0.24em] text-[#858585] group-hover:text-[#E63946] transition-colors">
                 ENTERTAINMENT
               </span>
-            </div>
-          </Link>
+            </span>
+          </button>
 
           {/* Desktop Nav */}
           <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
@@ -200,6 +212,8 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <BrandStoryModal open={brandStoryOpen} onClose={() => setBrandStoryOpen(false)} />
     </>
   );
 }

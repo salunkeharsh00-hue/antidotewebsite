@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { siteConfig } from '../data/siteConfig';
 
 export function Preloader() {
   const prefersReducedMotion = useReducedMotion();
@@ -49,9 +50,11 @@ export function Preloader() {
           aria-label="Loading Antidote Entertainment"
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#858585]">
-              ANTIDOTE ENTERTAINMENT · PUNE
-            </span>
+            <img
+              src={siteConfig.media.logoWhiteSrc}
+              alt="Antidote Entertainment"
+              className="h-14 sm:h-16 w-auto object-contain"
+            />
             <button
               type="button"
               onClick={dismiss}

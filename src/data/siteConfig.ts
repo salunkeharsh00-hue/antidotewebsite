@@ -38,8 +38,10 @@ export const siteConfig = {
   },
 
   media: {
-    logoSrc: '/media-assets/logos/antidote-logo.svg',
-    markSrc: '/media-assets/logos/antidote-mark.svg',
+    logoSrc: '/media-assets/logos/antidote-logo.png',
+    logoWhiteSrc: '/media-assets/logos/antidote-logo-white.png',
+    markSrc: '/media-assets/logos/antidote-mark.png',
+    markWhiteSrc: '/media-assets/logos/antidote-mark-white.png',
     heroVideoSrc: '/media-assets/hero/hero-reel.mp4',
     heroPosterSrc: '/media-assets/hero/hero-poster.webp',
     introCollage: [
