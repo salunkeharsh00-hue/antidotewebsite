@@ -39,6 +39,7 @@ type SubmissionState =
   | { status: 'idle' }
   | { status: 'submitting' }
   | { status: 'submitted' }
+  | { status: 'stored'; message: string }
   | { status: 'unconfigured'; mailtoHref: string }
   | { status: 'error'; message: string };
 
@@ -56,6 +57,7 @@ export function ContactForm({
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submission, setSubmission] = useState<SubmissionState>({ status: 'idle' });
+  const [honeypot, setHoneypot] = useState('');
 
   useEffect(() => {
     setValues((prev) => ({ ...prev, interest: defaultInterest }));
@@ -96,7 +98,7 @@ export function ContactForm({
     e.preventDefault();
     if (!validate()) return;
 
-    const endpoint = siteConfig.formBackend.endpointUrl.trim();
+    const endpoint = siteConfig.formBackend.contactEndpointUrl.trim();
     if (!endpoint) {
       setSubmission({ status: 'unconfigured', mailtoHref: buildMailtoHref() });
       return;
@@ -113,10 +115,29 @@ export function ContactForm({
         body: JSON.stringify({
           source: formContext,
           ...values,
+          website: honeypot,
         }),
       });
+      const result = (await response.json()) as {
+        code?: string;
+        error?: string;
+        stored?: boolean;
+      };
       if (!response.ok) {
-        throw new Error(`Submission failed (${response.status})`);
+        if (result.code === 'not_configured') {
+          setSubmission({ status: 'unconfigured', mailtoHref: buildMailtoHref() });
+          return;
+        }
+        if (result.stored) {
+          setSubmission({
+            status: 'stored',
+            message:
+              result.error ||
+              'Your inquiry was saved, but the notification email could not be sent. Please do not submit it again.',
+          });
+          return;
+        }
+        throw new Error(result.error || `Submission failed (${response.status})`);
       }
       setSubmission({ status: 'submitted' });
       setValues({
@@ -144,6 +165,18 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <label className="absolute -left-[9999px]" aria-hidden="true">
+        Leave this field empty
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </label>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor={`${formContext}-fullName`} className={labelClass}>
@@ -264,6 +297,13 @@ export function ContactForm({
         </div>
       )}
 
+      {submission.status === 'stored' && (
+        <div className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <p className="text-sm text-[#F5F2EC]">{submission.message}</p>
+        </div>
+      )}
+
       {submission.status === 'unconfigured' && (
         <div className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3">
           <div className="flex items-start gap-3">
@@ -273,11 +313,9 @@ export function ContactForm({
                 Validation passed — Form endpoint not yet connected
               </p>
               <p className="text-[#858585]">
-                No live form backend URL is configured in{' '}
-                <code className="text-[#F5F2EC]">src/data/siteConfig.ts</code> yet, so this
-                submission was not saved to a server. Connect Formspree/Web3Forms/your API in{' '}
-                <code className="text-[#F5F2EC]">siteConfig.formBackend.endpointUrl</code>, or send
-                your validated inquiry directly via email now:
+                The server credentials are not configured, so this inquiry was not saved. Configure
+                the backend environment variables in Vercel, or send your validated inquiry
+                directly via email now:
               </p>
             </div>
           </div>

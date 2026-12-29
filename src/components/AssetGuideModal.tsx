@@ -118,9 +118,9 @@ export function AssetGuideModal({ open, onClose }: AssetGuideModalProps) {
                     <Mail className="w-3.5 h-3.5" /> FORM BACKEND STATUS
                   </div>
                   <p className="text-xs text-[#858585]">
-                    {siteConfig.formBackend.endpointUrl
-                      ? `Connected: ${siteConfig.formBackend.endpointUrl}`
-                      : 'Not yet connected — set siteConfig.formBackend.endpointUrl (e.g. Formspree / Web3Forms).'}
+                    Contact inquiries: {siteConfig.formBackend.contactEndpointUrl} via{' '}
+                    {siteConfig.formBackend.providerLabel}. Set the server environment variables
+                    to activate delivery. Team applications do not have a backend yet.
                   </p>
                 </div>
               </div>

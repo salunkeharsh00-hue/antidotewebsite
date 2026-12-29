@@ -27,14 +27,11 @@ export const siteConfig = {
     addressLine: 'Pune, Maharashtra, India (Add studio/office street address)',
   },
 
-  /**
-   * Form submission backend endpoint.
-   * Set `endpointUrl` to your Formspree, Web3Forms, or custom API endpoint (POST JSON).
-   * When left empty, forms validate inputs cleanly and explain that no live submission backend is connected yet.
-   */
+  /** Contact submissions use the Vercel API; team applications remain unconfigured. */
   formBackend: {
     endpointUrl: '',
-    providerLabel: 'Configurable Form Endpoint (src/data/siteConfig.ts)',
+    contactEndpointUrl: '/api/contact',
+    providerLabel: 'Vercel API (Supabase + Resend)',
   },
 
   media: {
