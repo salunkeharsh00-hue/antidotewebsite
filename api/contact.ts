@@ -189,7 +189,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify(inquiry),
+      body: JSON.stringify({
+        source: inquiry.source,
+        full_name: inquiry.fullName,
+        email: inquiry.email,
+        phone: inquiry.phone,
+        company: inquiry.company,
+        interest: inquiry.interest,
+        details: inquiry.details,
+      }),
     });
   } catch {
     sendError(res, 502, 'We could not save your inquiry. Please try again.');
