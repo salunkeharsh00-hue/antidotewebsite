@@ -20,7 +20,7 @@ export function WorkPage() {
   return (
     <>
       <SeoHead
-        title="Our Work &amp; Portfolio — ANTIDOTE ENTERTAINMENT | Pune"
+        title="Our Work & Portfolio — ANTIDOTE ENTERTAINMENT | Pune"
         description="Explore Antidote Entertainment’s portfolio of Holi celebrations, Garba nights, college freshers events, concerts, nightlife IPs, and brand activations in Pune."
       />
 

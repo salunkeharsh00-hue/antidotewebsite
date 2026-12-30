@@ -26,8 +26,8 @@ export function ExperiencesPage() {
   return (
     <>
       <SeoHead
-        title="Experiences &amp; Services — ANTIDOTE ENTERTAINMENT | Pune"
-        description="Explore Antidote Entertainment services in Pune: concerts, music festivals, Holi &amp; Garba events, college fests, rooftop sundowners, nightlife, corporate events, and brand activations."
+        title="Experiences & Services — ANTIDOTE ENTERTAINMENT | Pune"
+        description="Explore Antidote Entertainment services in Pune: concerts, music festivals, Holi & Garba events, college fests, rooftop sundowners, nightlife, corporate events, and brand activations."
       />
 
       <PageHeader

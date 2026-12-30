@@ -310,16 +310,11 @@ export function ContactForm({
             <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
             <div className="text-sm space-y-1">
               <p className="font-semibold text-[#F5F2EC]">
-                Backend configuration required
+                Unable to submit automatically right now
               </p>
               <p className="text-[#858585]">
-                This inquiry was not saved because backend credentials are missing. Set{' '}
-                <code className="text-[#F5F2EC]">
-                  SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, CONTACT_FROM_EMAIL
-                </code>{' '}
-                in <code className="text-[#F5F2EC]">.env.local</code> for local development or
-                Vercel for the deployed site. Restart Vite after local changes, or send your inquiry
-                directly via email now:
+                Please send your inquiry directly via email or WhatsApp and our team will respond
+                shortly.
               </p>
             </div>
           </div>

@@ -11,20 +11,19 @@ export const siteConfig = {
   brandName: 'ANTIDOTE ENTERTAINMENT',
   shortName: 'ANTIDOTE',
   tagline: 'WE CREATE CULTURE.',
+  siteUrl: 'https://antidotewebsite.vercel.app',
   city: 'Pune, Maharashtra, India',
   instagramUrl: 'https://www.instagram.com/antidotentertainment/',
   instagramHandle: '@antidotentertainment',
 
-  /**
-   * Editable contact details — update these placeholders with your official business contact info.
-   */
   contact: {
     email: 'antidotentertainment@gmail.com',
-    emailIsPlaceholderNote: 'Observed on official Instagram graphic — verify or update before launch',
     phone: '+91 96040 19876',
-    whatsappCommunityUrl: 'https://www.instagram.com/antidotentertainment/',
+    whatsappUrl:
+      'https://wa.me/919604019876?text=Hi%20Antidote%20Entertainment%2C%20I%27d%20like%20to%20enquire%20about%20an%20event.',
+    whatsappCommunityUrl: 'https://wa.me/919604019876',
     officeHours: 'Mon – Sat · 11:00 AM – 8:00 PM IST',
-    addressLine: 'Pune, Maharashtra, India (Add studio/office street address)',
+    addressLine: 'Pune, Maharashtra, India',
   },
 
   /** Contact submissions use the Vercel API; team applications remain unconfigured. */

@@ -360,12 +360,11 @@ export function JoinTeamPage() {
                   <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
                   <div className="text-sm space-y-1">
                     <p className="font-semibold text-[#F5F2EC]">
-                      Application validated — Backend endpoint not yet configured
+                      Your application is ready to send
                     </p>
                     <p className="text-[#858585]">
-                      Because no live form endpoint is configured in{' '}
-                      <code className="text-[#F5F2EC]">src/data/siteConfig.ts</code>, your
-                      application was not saved automatically. Send it directly via email now:
+                      Click below to email your application directly to our recruitment team and we
+                      will review your profile for the next onboarding batch.
                     </p>
                   </div>
                 </div>

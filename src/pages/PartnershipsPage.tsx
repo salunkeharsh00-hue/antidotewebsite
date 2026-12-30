@@ -54,7 +54,7 @@ export function PartnershipsPage() {
   return (
     <>
       <SeoHead
-        title="Partnerships &amp; Sponsorships — ANTIDOTE ENTERTAINMENT | Pune"
+        title="Partnerships & Sponsorships — ANTIDOTE ENTERTAINMENT | Pune"
         description="Partner with Antidote Entertainment for sponsorships, brand activations, college collaborations, artist bookings, and influencer marketing in Pune."
       />
 

@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://antidoteentertainment.in/</loc><priority>1.0</priority></url>
-  <url><loc>https://antidoteentertainment.in/about</loc><priority>0.8</priority></url>
-  <url><loc>https://antidoteentertainment.in/experiences</loc><priority>0.9</priority></url>
-  <url><loc>https://antidoteentertainment.in/work</loc><priority>0.9</priority></url>
-  <url><loc>https://antidoteentertainment.in/partnerships</loc><priority>0.8</priority></url>
-  <url><loc>https://antidoteentertainment.in/join</loc><priority>0.8</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/about</loc><priority>0.8</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/experiences</loc><priority>0.9</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work</loc><priority>0.9</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/rangrezia-holi-celebration</loc><priority>0.8</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/garba-jalsa</loc><priority>0.8</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/freshers-events</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/antidote-nightlife-experiences</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/college-and-campus-events</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/aftersun-sundowners</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/brand-activation-showcases</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/work/live-concerts-and-artist-showcases</loc><priority>0.7</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/partnerships</loc><priority>0.8</priority></url>
+  <url><loc>https://antidotewebsite.vercel.app/join</loc><priority>0.8</priority></url>
 </urlset>

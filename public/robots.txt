@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://antidoteentertainment.in/sitemap.xml
+Sitemap: https://antidotewebsite.vercel.app/sitemap.xml

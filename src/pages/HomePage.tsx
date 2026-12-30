@@ -27,7 +27,7 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="ANTIDOTE ENTERTAINMENT — Event Management &amp; Experiences | Pune"
+        title="ANTIDOTE ENTERTAINMENT — Event Management & Experiences | Pune"
         description="Antidote Entertainment is a leading event management company in Pune. Music festivals, Holi celebrations, Garba nights, college events, nightlife, and brand activations."
       />
       <HeroSection />

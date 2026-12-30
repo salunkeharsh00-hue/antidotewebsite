@@ -1,15 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Instagram } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import { BrandStoryModal } from './BrandStoryModal';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
-  const [brandStoryOpen, setBrandStoryOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -31,16 +29,11 @@ export function Navbar() {
     setMobileOpen(false);
   }, [location.pathname, location.hash]);
 
-  const handleLogoClick = () => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     setMobileOpen(false);
-    if (window.matchMedia('(min-width: 1280px)').matches) {
-      setBrandStoryOpen(true);
-      return;
-    }
     if (location.pathname === '/') {
+      e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigate('/');
     }
   };
 
@@ -51,17 +44,14 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = (path: string) => {
+  const handleContactClick = (e?: MouseEvent<HTMLAnchorElement>) => {
     setMobileOpen(false);
-    if (path === '/#contact') {
-      if (location.pathname === '/') {
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        navigate('/#contact');
-      }
-      return;
+    if (location.pathname === '/') {
+      e?.preventDefault();
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (!e) {
+      navigate('/#contact');
     }
-    navigate(path);
   };
 
   return (
@@ -82,11 +72,11 @@ export function Navbar() {
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-18 sm:h-20 flex items-center justify-between gap-4">
           {/* Logo */}
-          <button
-            type="button"
+          <Link
+            to="/"
             onClick={handleLogoClick}
             className="flex items-center gap-2.5 group shrink-0"
-            aria-label="Open Antidote brand story"
+            aria-label="Antidote Entertainment Home"
           >
             {!logoFailed ? (
               <img
@@ -109,7 +99,7 @@ export function Navbar() {
                 ENTERTAINMENT
               </span>
             </span>
-          </button>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
@@ -122,11 +112,15 @@ export function Navbar() {
                   : location.pathname.startsWith(item.path);
 
               return (
-                <button
+                <Link
                   key={item.path}
-                  type="button"
-                  onClick={() => handleNavClick(item.path)}
-                  className={`font-mono text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer relative py-1 ${
+                  to={item.path}
+                  onClick={
+                    item.path === '/#contact'
+                      ? handleContactClick
+                      : () => setMobileOpen(false)
+                  }
+                  className={`font-mono text-xs uppercase tracking-[0.16em] transition-colors relative py-1 ${
                     isActive ? 'text-[#F5F2EC]' : 'text-[#858585] hover:text-[#F5F2EC]'
                   }`}
                 >
@@ -134,21 +128,21 @@ export function Navbar() {
                   {isActive && (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#E63946]" />
                   )}
-                </button>
+                </Link>
               );
             })}
           </nav>
 
           {/* Actions */}
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleNavClick('/#contact')}
-              className="hidden sm:inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.15em] px-4 py-2.5 transition-colors cursor-pointer"
+            <Link
+              to="/#contact"
+              onClick={handleContactClick}
+              className="hidden sm:inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.15em] px-4 py-2.5 transition-colors"
             >
               LET&apos;S COLLABORATE
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -175,35 +169,49 @@ export function Navbar() {
           >
             <nav className="flex flex-col border-t border-[#242424]" aria-label="Mobile navigation">
               {siteConfig.navigation.map((item, idx) => (
-                <motion.button
+                <motion.div
                   key={item.path}
-                  type="button"
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * idx }}
-                  onClick={() => handleNavClick(item.path)}
-                  className="flex items-center justify-between py-4 border-b border-[#242424] text-left group cursor-pointer"
                 >
-                  <span className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
-                    {item.label}
-                  </span>
-                  <span className="font-mono text-xs text-[#858585] group-hover:text-[#E63946]">
-                    0{idx + 1}
-                  </span>
-                </motion.button>
+                  <Link
+                    to={item.path}
+                    onClick={
+                      item.path === '/#contact'
+                        ? handleContactClick
+                        : () => setMobileOpen(false)
+                    }
+                    className="flex items-center justify-between py-4 border-b border-[#242424] text-left group"
+                  >
+                    <span className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-xs text-[#858585] group-hover:text-[#E63946]">
+                      0{idx + 1}
+                    </span>
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
             <div className="pt-8 space-y-5">
-              <button
-                type="button"
-                onClick={() => handleNavClick('/#contact')}
-                className="w-full flex items-center justify-center gap-2 bg-[#E63946] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] py-4 cursor-pointer"
+              <Link
+                to="/#contact"
+                onClick={handleContactClick}
+                className="w-full flex items-center justify-center gap-2 bg-[#E63946] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] py-4"
               >
                 LET&apos;S COLLABORATE <ArrowUpRight className="w-4 h-4" />
-              </button>
-              <div className="flex items-center justify-between text-xs font-mono text-[#858585]">
-                <span>{siteConfig.city}</span>
+              </Link>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#858585]">
+                <a
+                  href={siteConfig.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#F5F2EC] hover:text-[#E63946]"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#E63946]" /> WhatsApp
+                </a>
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
@@ -217,8 +225,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <BrandStoryModal open={brandStoryOpen} onClose={() => setBrandStoryOpen(false)} />
     </>
   );
 }

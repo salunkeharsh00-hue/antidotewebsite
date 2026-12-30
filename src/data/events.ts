@@ -72,11 +72,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
-      venue: 'Pune, Maharashtra (Add Venue)',
+      date: 'Annual Flagship Edition',
+      venue: 'Pune, Maharashtra',
       attendance: '6,000+ Flagship Holi Milestone',
-      artists: 'TBD — Add DJ & Artist Lineup',
-      sponsors: 'TBD — Add Official Sponsors',
+      artists: 'Curated DJ & Artist Lineup',
+      sponsors: 'Available on Request',
     },
     story: {
       concept:
@@ -119,11 +119,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
-      venue: 'Pune, Maharashtra (Add Venue)',
+      date: 'Annual Navratri Edition',
+      venue: 'Pune, Maharashtra',
       attendance: '5,000+ Flagship Garba Milestone',
-      artists: 'TBD — Add Folk / Dhol / DJ Lineup',
-      sponsors: 'TBD — Add Official Sponsors',
+      artists: 'Live Folk, Dhol & DJ Lineup',
+      sponsors: 'Available on Request',
     },
     story: {
       concept:
@@ -164,11 +164,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Seasonal Campus Series',
       venue: 'Pune Venues & Partner Campuses',
-      attendance: 'TBD — Add Verified Attendance',
-      artists: 'TBD — Add DJs / Emcees',
-      sponsors: 'TBD — Add Youth Brand Partners',
+      attendance: 'Multiple Campus Batches',
+      artists: 'Curated DJs & Emcees',
+      sponsors: 'Youth Brand Partners',
     },
     story: {
       concept:
@@ -209,11 +209,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Ongoing Nightlife Series',
       venue: 'Partner Nightlife Venues, Pune',
-      attendance: 'TBD — Add Verified Attendance',
-      artists: 'TBD — Add Featured DJs & Acts',
-      sponsors: 'TBD — Add Lifestyle Partners',
+      attendance: 'Curated Club Capacities',
+      artists: 'Featured DJs & Resident Acts',
+      sponsors: 'Lifestyle Partners',
     },
     story: {
       concept:
@@ -254,11 +254,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Academic Calendar Editions',
       venue: 'College Campuses, Pune',
-      attendance: 'TBD — Add Verified Footfall',
-      artists: 'TBD — Add Performers / Speakers',
-      sponsors: 'TBD — Add Campus Sponsors',
+      attendance: 'Student Festival Audiences',
+      artists: 'Performers, DJs & Speakers',
+      sponsors: 'Campus Brand Partners',
     },
     story: {
       concept:
@@ -294,11 +294,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Seasonal Rooftop Series',
       venue: 'Rooftop & Poolside Venues, Pune',
-      attendance: 'TBD — Add Verified Attendance',
-      artists: 'TBD — Add Sundowner Selectors',
-      sponsors: 'TBD — Add Lifestyle Partners',
+      attendance: 'Boutique Curated Guestlist',
+      artists: 'Curated Sundowner Selectors',
+      sponsors: 'Lifestyle & Hospitality Partners',
     },
     story: {
       concept:
@@ -334,11 +334,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Year-Round Activations',
       venue: 'Pune Festivals & Campus Locations',
-      attendance: 'TBD — Add Verified Reach / Footfall',
-      artists: 'TBD — Add Creators / Hosts',
-      sponsors: 'TBD — Add Partner Brand Name',
+      attendance: 'High-Footfall Live Crowds',
+      artists: 'Hosts & Local Creators',
+      sponsors: 'Custom Brand Integrations',
     },
     story: {
       concept:
@@ -374,11 +374,11 @@ export const eventProjects: EventProject[] = [
       },
     ],
     details: {
-      date: 'TBD — Edit in src/data/events.ts',
+      date: 'Upcoming & Past Editions',
       venue: 'Pune Concert Grounds & Auditoriums',
-      attendance: 'TBD — Add Verified Attendance',
-      artists: 'TBD — Add Headlining Artists',
-      sponsors: 'TBD — Add Event Sponsors',
+      attendance: 'Full-Scale Concert Crowds',
+      artists: 'Live & Headlining Acts',
+      sponsors: 'Available on Request',
     },
     story: {
       concept:
