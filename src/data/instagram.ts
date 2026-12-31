@@ -12,7 +12,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-1',
     type: 'video',
-    permalink: 'https://www.instagram.com/antidotentertainment/reel/DebfdENhXbO/',
+    permalink: 'https://www.instagram.com/reel/DebfdENhXbO/',
     date: 'OCT 2026',
     title: 'Garba Jalsa 3.0 — Official Teaser',
     tag: 'REEL · GARBA JALSA',
@@ -22,7 +22,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-2',
     type: 'image',
-    permalink: 'https://www.instagram.com/antidotentertainment/p/DUk0rcxDQrU/',
+    permalink: 'https://www.instagram.com/p/DUk0rcxDQrU/',
     date: 'FEB 2026',
     title: 'Holi — Rangrezia 2.0',
     tag: 'PHOTO · HOLI',
@@ -32,7 +32,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-3',
     type: 'image',
-    permalink: 'https://www.instagram.com/antidotentertainment/p/DXtkPZlDEIN/',
+    permalink: 'https://www.instagram.com/p/DXtkPZlDEIN/',
     date: 'APR 2026',
     title: 'ANTIPRISM — Techno Bunker',
     tag: 'PHOTO · NIGHTLIFE',
@@ -42,7 +42,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-4',
     type: 'carousel',
-    permalink: 'https://www.instagram.com/antidotentertainment/p/Db-_gABDYPN/',
+    permalink: 'https://www.instagram.com/p/Db-_gABDYPN/',
     date: 'AUG 2026',
     title: 'Aftersun Vol. 02 — Sundowner',
     tag: 'CAROUSEL · SUNDOWNER',
@@ -52,7 +52,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-5',
     type: 'carousel',
-    permalink: 'https://www.instagram.com/antidotentertainment/p/DW8lSqtjQEu/',
+    permalink: 'https://www.instagram.com/p/DW8lSqtjQEu/',
     date: 'APR 2026',
     title: 'House of Haze — Coffee Rave',
     tag: 'CAROUSEL · COMMUNITY',
@@ -62,7 +62,7 @@ export const instagramMedia: InstagramMediaItem[] = [
   {
     id: 'ig-6',
     type: 'image',
-    permalink: 'https://www.instagram.com/antidotentertainment/p/DcylO8PN6a3/',
+    permalink: 'https://www.instagram.com/p/DcylO8PN6a3/',
     date: 'SEP 2026',
     title: 'Prem Chhe India Tour — Pune',
     tag: 'PHOTO · LIVE TOUR',
