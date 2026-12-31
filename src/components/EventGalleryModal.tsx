@@ -216,7 +216,7 @@ export function EventGalleryModal({
                       </a>
                     </div>
 
-                    <div className="p-3 flex justify-center bg-[#0D0D0D] overflow-hidden">
+                    <div className="p-3 flex justify-center bg-[#0D0D0D] overflow-hidden min-w-0 max-w-full [&>iframe]:!max-w-full [&>iframe]:!min-w-0">
                       <blockquote
                         key={item.permalink}
                         className="instagram-media"
