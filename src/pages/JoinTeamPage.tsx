@@ -59,26 +59,38 @@ export function JoinTeamPage() {
     document.getElementById('application-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const updateField = <K extends keyof ApplicationForm>(key: K, value: ApplicationForm[K]) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) {
+      setErrors((prev) => ({ ...prev, [key]: undefined }));
+    }
+  };
+
   const validate = () => {
     const next: Partial<Record<keyof ApplicationForm, string>> = {};
-    if (!form.fullName.trim() || form.fullName.trim().length < 2) {
-      next.fullName = 'Full name is required.';
+    const fullName = form.fullName.trim();
+    if (!fullName || fullName.length < 2 || fullName.length > 120) {
+      next.fullName = 'Full name is required (2–120 characters).';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    const email = form.email.trim();
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       next.email = 'Enter a valid email address.';
     }
-    const digits = form.phone.replace(/\D/g, '');
-    if (!/^[+\d().\s-]+$/.test(form.phone.trim()) || digits.length < 10 || digits.length > 15) {
-      next.phone = 'Enter a valid 10-digit phone number.';
+    const phone = form.phone.trim();
+    const digits = phone.replace(/\D/g, '');
+    if (!/^[+\d().\s-]+$/.test(phone) || digits.length < 10 || digits.length > 15) {
+      next.phone = 'Enter a valid phone number (10–15 digits).';
     }
     if (form.age.trim() && !/^\d{1,2}$/.test(form.age.trim())) {
       next.age = 'Enter age in digits (e.g. 20).';
     }
-    if (!form.collegeOrCityArea.trim() || form.collegeOrCityArea.trim().length < 2) {
-      next.collegeOrCityArea = 'Please enter your college or Pune area.';
+    const college = form.collegeOrCityArea.trim();
+    if (!college || college.length < 2 || college.length > 160) {
+      next.collegeOrCityArea = 'Please enter your college or Pune area (2–160 characters).';
     }
-    if (!form.whyAntidote.trim() || form.whyAntidote.trim().length < 10) {
-      next.whyAntidote = 'Tell us briefly about your interest or experience (min 10 characters).';
+    const why = form.whyAntidote.trim();
+    if (!why || why.length < 10 || why.length > 5000) {
+      next.whyAntidote = 'Tell us briefly about your interest or experience (10–5,000 characters).';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -255,13 +267,18 @@ export function JoinTeamPage() {
                 <input
                   id="join-name"
                   type="text"
+                  maxLength={120}
                   value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  onChange={(e) => updateField('fullName', e.target.value)}
                   placeholder="Your full name"
+                  aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName ? 'join-name-error' : undefined}
                   className={inputClass}
                 />
                 {errors.fullName && (
-                  <p className="mt-1.5 text-xs text-[#E63946]">{errors.fullName}</p>
+                  <p id="join-name-error" className="mt-1.5 text-xs text-[#E63946]">
+                    {errors.fullName}
+                  </p>
                 )}
               </div>
 
@@ -272,12 +289,19 @@ export function JoinTeamPage() {
                 <input
                   id="join-email"
                   type="email"
+                  maxLength={254}
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => updateField('email', e.target.value)}
                   placeholder="you@email.com"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'join-email-error' : undefined}
                   className={inputClass}
                 />
-                {errors.email && <p className="mt-1.5 text-xs text-[#E63946]">{errors.email}</p>}
+                {errors.email && (
+                  <p id="join-email-error" className="mt-1.5 text-xs text-[#E63946]">
+                    {errors.email}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -289,12 +313,19 @@ export function JoinTeamPage() {
                 <input
                   id="join-phone"
                   type="tel"
+                  maxLength={32}
                   value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => updateField('phone', e.target.value)}
                   placeholder="+91 98XXX XXXXX"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'join-phone-error' : undefined}
                   className={inputClass}
                 />
-                {errors.phone && <p className="mt-1.5 text-xs text-[#E63946]">{errors.phone}</p>}
+                {errors.phone && (
+                  <p id="join-phone-error" className="mt-1.5 text-xs text-[#E63946]">
+                    {errors.phone}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -304,12 +335,20 @@ export function JoinTeamPage() {
                 <input
                   id="join-age"
                   type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   value={form.age}
-                  onChange={(e) => setForm({ ...form, age: e.target.value })}
+                  onChange={(e) => updateField('age', e.target.value)}
                   placeholder="e.g. 20"
+                  aria-invalid={Boolean(errors.age)}
+                  aria-describedby={errors.age ? 'join-age-error' : undefined}
                   className={inputClass}
                 />
-                {errors.age && <p className="mt-1.5 text-xs text-[#E63946]">{errors.age}</p>}
+                {errors.age && (
+                  <p id="join-age-error" className="mt-1.5 text-xs text-[#E63946]">
+                    {errors.age}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -319,8 +358,9 @@ export function JoinTeamPage() {
                 <input
                   id="join-ig"
                   type="text"
+                  maxLength={60}
                   value={form.instagramHandle}
-                  onChange={(e) => setForm({ ...form, instagramHandle: e.target.value })}
+                  onChange={(e) => updateField('instagramHandle', e.target.value)}
                   placeholder="@username"
                   className={inputClass}
                 />
@@ -335,13 +375,18 @@ export function JoinTeamPage() {
                 <input
                   id="join-college"
                   type="text"
+                  maxLength={160}
                   value={form.collegeOrCityArea}
-                  onChange={(e) => setForm({ ...form, collegeOrCityArea: e.target.value })}
+                  onChange={(e) => updateField('collegeOrCityArea', e.target.value)}
                   placeholder="e.g. Symbiosis, BVP, MIT, KP, Baner"
+                  aria-invalid={Boolean(errors.collegeOrCityArea)}
+                  aria-describedby={errors.collegeOrCityArea ? 'join-college-error' : undefined}
                   className={inputClass}
                 />
                 {errors.collegeOrCityArea && (
-                  <p className="mt-1.5 text-xs text-[#E63946]">{errors.collegeOrCityArea}</p>
+                  <p id="join-college-error" className="mt-1.5 text-xs text-[#E63946]">
+                    {errors.collegeOrCityArea}
+                  </p>
                 )}
               </div>
 
@@ -352,7 +397,7 @@ export function JoinTeamPage() {
                 <select
                   id="join-role"
                   value={form.role}
-                  onChange={(e) => setForm({ ...form, role: e.target.value })}
+                  onChange={(e) => updateField('role', e.target.value)}
                   className={`${inputClass} cursor-pointer`}
                 >
                   {teamRoles.map((role) => (
@@ -371,13 +416,18 @@ export function JoinTeamPage() {
               <textarea
                 id="join-why"
                 rows={4}
+                maxLength={5000}
                 value={form.whyAntidote}
-                onChange={(e) => setForm({ ...form, whyAntidote: e.target.value })}
+                onChange={(e) => updateField('whyAntidote', e.target.value)}
                 placeholder="Tell us about your campus network, past event work, or creative portfolio link..."
+                aria-invalid={Boolean(errors.whyAntidote)}
+                aria-describedby={errors.whyAntidote ? 'join-why-error' : undefined}
                 className={inputClass}
               />
               {errors.whyAntidote && (
-                <p className="mt-1.5 text-xs text-[#E63946]">{errors.whyAntidote}</p>
+                <p id="join-why-error" className="mt-1.5 text-xs text-[#E63946]">
+                  {errors.whyAntidote}
+                </p>
               )}
             </div>
 
@@ -391,7 +441,11 @@ export function JoinTeamPage() {
             </button>
 
             {status.type === 'submitted' && (
-              <div className="p-4 border border-emerald-500/40 bg-emerald-950/30 flex items-start gap-3">
+              <div
+                role="status"
+                aria-live="polite"
+                className="p-4 border border-emerald-500/40 bg-emerald-950/30 flex items-start gap-3"
+              >
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="text-sm">
                   <p className="font-semibold text-[#F5F2EC]">Application submitted!</p>
@@ -404,14 +458,20 @@ export function JoinTeamPage() {
             )}
 
             {status.type === 'stored' && (
-              <div className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3">
+              <div
+                role="alert"
+                className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3"
+              >
                 <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <p className="text-sm text-[#F5F2EC]">{status.message}</p>
               </div>
             )}
 
             {status.type === 'unconfigured' && (
-              <div className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3">
+              <div
+                role="alert"
+                className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3"
+              >
                 <div className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
                   <div className="text-sm space-y-1">
@@ -436,7 +496,10 @@ export function JoinTeamPage() {
             )}
 
             {status.type === 'error' && (
-              <div className="p-4 border border-[#E63946] bg-[#E63946]/10 text-sm text-[#F5F2EC]">
+              <div
+                role="alert"
+                className="p-4 border border-[#E63946] bg-[#E63946]/10 text-sm text-[#F5F2EC]"
+              >
                 {status.message}
               </div>
             )}

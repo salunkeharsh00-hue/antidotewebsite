@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
@@ -9,11 +9,22 @@ interface BrandStoryModalProps {
 }
 
 export function BrandStoryModal({ open, onClose }: BrandStoryModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
 
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+      }
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -21,6 +32,7 @@ export function BrandStoryModal({ open, onClose }: BrandStoryModalProps) {
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
+      previousFocusRef.current?.focus();
     };
   }, [open, onClose]);
 
@@ -52,6 +64,7 @@ export function BrandStoryModal({ open, onClose }: BrandStoryModalProps) {
           />
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="absolute top-4 right-4 sm:top-7 sm:right-7 z-20 w-11 h-11 sm:w-12 sm:h-12 border border-[#F5F2EC]/25 bg-[#080808]/50 text-[#F5F2EC] hover:border-[#E63946] hover:text-[#E63946] transition-colors flex items-center justify-center cursor-pointer"

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Film, Image as ImageIcon } from 'lucide-react';
+import { hasMediaAsset } from '../utils/media';
 
 export type MediaArtVariant =
   | 'festival'
@@ -96,8 +97,15 @@ export function MediaFrame({
   showCornerTag = true,
   children,
 }: MediaFrameProps) {
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(() => !hasMediaAsset(src));
   const art = VARIANT_STYLES[variant];
+
+  useEffect(() => {
+    setFailed(!hasMediaAsset(src));
+  }, [src]);
+
+  const safePoster = hasMediaAsset(poster) ? poster : undefined;
+  const safeAvif = hasMediaAsset(avifSrc) ? avifSrc : undefined;
 
   return (
     <div
@@ -108,7 +116,7 @@ export function MediaFrame({
         type === 'video' ? (
           <video
             src={src}
-            poster={poster}
+            poster={safePoster}
             muted
             loop
             playsInline
@@ -121,7 +129,7 @@ export function MediaFrame({
           />
         ) : (
           <picture className="block w-full h-full">
-            {avifSrc && <source srcSet={avifSrc} type="image/avif" />}
+            {safeAvif && <source srcSet={safeAvif} type="image/avif" />}
             <img
               src={src}
               alt={alt}

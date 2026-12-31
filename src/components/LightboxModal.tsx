@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Film, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -20,6 +20,9 @@ interface LightboxModalProps {
 
 export function LightboxModal({ item, onClose }: LightboxModalProps) {
   const [mediaError, setMediaError] = useState(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setMediaError(false);
@@ -27,14 +30,37 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
 
   useEffect(() => {
     if (!item) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], video[controls], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
+      previousFocusRef.current?.focus();
     };
   }, [item, onClose]);
 
@@ -53,6 +79,7 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
           aria-label={item.title}
         >
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -72,6 +99,7 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
                 </h3>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 className="p-2 border border-[#242424] text-[#F5F2EC] hover:border-[#E63946] hover:text-[#E63946] transition-colors cursor-pointer"

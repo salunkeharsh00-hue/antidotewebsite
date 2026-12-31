@@ -3,9 +3,15 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Radio, X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { hasMediaAsset } from '../utils/media';
 
 export function HeroSection() {
-  const [videoFailed, setVideoFailed] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(
+    () => !hasMediaAsset(siteConfig.media.heroVideoSrc)
+  );
+  const heroPoster = hasMediaAsset(siteConfig.media.heroPosterSrc)
+    ? siteConfig.media.heroPosterSrc
+    : undefined;
   const [showTeaser, setShowTeaser] = useState(true);
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
@@ -17,7 +23,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#080808] flex flex-col justify-end pb-14 sm:pb-20 pt-28">
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[#080808] flex flex-col justify-end pb-14 sm:pb-20 pt-28">
       {/* Background Video Layer + Kinetic Stage-Light Canvas */}
       <motion.div
         style={prefersReducedMotion ? undefined : { y: yParallax, opacity: opacityFade }}
@@ -26,11 +32,12 @@ export function HeroSection() {
         {!videoFailed ? (
           <video
             src={siteConfig.media.heroVideoSrc}
-            poster={siteConfig.media.heroPosterSrc}
+            poster={heroPoster}
             autoPlay
             muted
             loop
             playsInline
+            preload="metadata"
             onError={() => setVideoFailed(true)}
             className="w-full h-full object-cover"
           />

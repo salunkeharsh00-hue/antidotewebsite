@@ -1,3 +1,5 @@
+import { readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import react from '@vitejs/plugin-react';
@@ -5,6 +7,33 @@ import tailwindcss from '@tailwindcss/vite';
 
 import contactHandler from './api/contact.ts';
 import applyHandler from './api/apply.ts';
+
+function collectMediaAssets(rootDir: string, currentDir: string): string[] {
+  let entries: string[];
+  try {
+    entries = readdirSync(currentDir);
+  } catch {
+    return [];
+  }
+
+  const assets: string[] = [];
+  for (const entry of entries) {
+    const fullPath = join(currentDir, entry);
+    let stats;
+    try {
+      stats = statSync(fullPath);
+    } catch {
+      continue;
+    }
+    if (stats.isDirectory()) {
+      assets.push(...collectMediaAssets(rootDir, fullPath));
+    } else if (!entry.endsWith('.txt') && !entry.endsWith('.md')) {
+      const rel = relative(rootDir, fullPath).replace(/\\/g, '/');
+      assets.push(`/${rel}`);
+    }
+  }
+  return assets;
+}
 
 type ApiHandler = (
   req: IncomingMessage & { body?: unknown },
@@ -87,6 +116,14 @@ function localApiPlugin(): Plugin {
 
 export default defineConfig({
   base: '/',
+  define: {
+    __AVAILABLE_MEDIA__: JSON.stringify(
+      collectMediaAssets(
+        join(process.cwd(), 'public'),
+        join(process.cwd(), 'public', 'media-assets')
+      )
+    ),
+  },
   plugins: [react(), tailwindcss(), localApiPlugin()],
   server: { host: '127.0.0.1', port: 5173 },
 });

@@ -138,13 +138,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  const ipHash = createHmac('sha256', supabaseKey).update(clientIp).digest('hex');
+  const rateLimitSecret = process.env.RATE_LIMIT_SECRET?.trim() || supabaseKey;
+  const ipHash = createHmac('sha256', rateLimitSecret).update(clientIp).digest('hex');
   let rateLimitResponse: Response;
   try {
     rateLimitResponse = await fetch(
       `${supabaseUrl}/rest/v1/rpc/consume_team_application_rate_limit`,
       {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: {
           apikey: supabaseKey,
           Authorization: `Bearer ${supabaseKey}`,
@@ -188,6 +190,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
     databaseResponse = await fetch(`${supabaseUrl}/rest/v1/team_applications`, {
       method: 'POST',
+      signal: AbortSignal.timeout(8000),
       headers: {
         apikey: supabaseKey,
         Authorization: `Bearer ${supabaseKey}`,
@@ -243,6 +246,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
     emailResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Bearer ${resendKey}`,
         'Content-Type': 'application/json',

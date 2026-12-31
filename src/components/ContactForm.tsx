@@ -63,20 +63,39 @@ export function ContactForm({
     setValues((prev) => ({ ...prev, interest: defaultInterest }));
   }, [defaultInterest]);
 
+  const updateField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
+    setValues((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) {
+      setErrors((prev) => ({ ...prev, [key]: undefined }));
+    }
+  };
+
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
-    if (!values.fullName.trim() || values.fullName.trim().length < 2) {
-      nextErrors.fullName = 'Please enter your full name.';
+    const name = values.fullName.trim();
+    if (!name || name.length < 2 || name.length > 120) {
+      nextErrors.fullName = 'Please enter your full name (2–120 characters).';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    const email = values.email.trim();
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    const digitsOnly = values.phone.replace(/\D/g, '');
-    if (digitsOnly.length < 10) {
-      nextErrors.phone = 'Please enter a valid 10-digit phone number.';
+    const phone = values.phone.trim();
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (
+      !phone ||
+      !/^[+\d().\s-]+$/.test(phone) ||
+      digitsOnly.length < 10 ||
+      digitsOnly.length > 15
+    ) {
+      nextErrors.phone = 'Please enter a valid phone number (10–15 digits).';
     }
-    if (!values.details.trim() || values.details.trim().length < 10) {
-      nextErrors.details = 'Please share a brief overview (at least 10 characters).';
+    if (values.company.trim().length > 160) {
+      nextErrors.company = 'Company name must be 160 characters or fewer.';
+    }
+    const details = values.details.trim();
+    if (!details || details.length < 10 || details.length > 5000) {
+      nextErrors.details = 'Please share a brief overview (10–5,000 characters).';
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -193,13 +212,18 @@ export function ContactForm({
           <input
             id={`${formContext}-fullName`}
             type="text"
+            maxLength={120}
             value={values.fullName}
-            onChange={(e) => setValues({ ...values, fullName: e.target.value })}
+            onChange={(e) => updateField('fullName', e.target.value)}
             placeholder="Your full name"
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? `${formContext}-fullName-error` : undefined}
             className={inputClass}
           />
           {errors.fullName && (
-            <p className="mt-1.5 text-xs text-[#E63946]">{errors.fullName}</p>
+            <p id={`${formContext}-fullName-error`} className="mt-1.5 text-xs text-[#E63946]">
+              {errors.fullName}
+            </p>
           )}
         </div>
 
@@ -210,12 +234,19 @@ export function ContactForm({
           <input
             id={`${formContext}-email`}
             type="email"
+            maxLength={254}
             value={values.email}
-            onChange={(e) => setValues({ ...values, email: e.target.value })}
+            onChange={(e) => updateField('email', e.target.value)}
             placeholder="you@brand.com"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? `${formContext}-email-error` : undefined}
             className={inputClass}
           />
-          {errors.email && <p className="mt-1.5 text-xs text-[#E63946]">{errors.email}</p>}
+          {errors.email && (
+            <p id={`${formContext}-email-error`} className="mt-1.5 text-xs text-[#E63946]">
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
 
@@ -227,12 +258,19 @@ export function ContactForm({
           <input
             id={`${formContext}-phone`}
             type="tel"
+            maxLength={32}
             value={values.phone}
-            onChange={(e) => setValues({ ...values, phone: e.target.value })}
+            onChange={(e) => updateField('phone', e.target.value)}
             placeholder="+91 98XXX XXXXX"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? `${formContext}-phone-error` : undefined}
             className={inputClass}
           />
-          {errors.phone && <p className="mt-1.5 text-xs text-[#E63946]">{errors.phone}</p>}
+          {errors.phone && (
+            <p id={`${formContext}-phone-error`} className="mt-1.5 text-xs text-[#E63946]">
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         <div>
@@ -242,11 +280,19 @@ export function ContactForm({
           <input
             id={`${formContext}-company`}
             type="text"
+            maxLength={160}
             value={values.company}
-            onChange={(e) => setValues({ ...values, company: e.target.value })}
+            onChange={(e) => updateField('company', e.target.value)}
             placeholder="Brand, College, or Agency (optional)"
+            aria-invalid={Boolean(errors.company)}
+            aria-describedby={errors.company ? `${formContext}-company-error` : undefined}
             className={inputClass}
           />
+          {errors.company && (
+            <p id={`${formContext}-company-error`} className="mt-1.5 text-xs text-[#E63946]">
+              {errors.company}
+            </p>
+          )}
         </div>
       </div>
 
@@ -257,7 +303,7 @@ export function ContactForm({
         <select
           id={`${formContext}-interest`}
           value={values.interest}
-          onChange={(e) => setValues({ ...values, interest: e.target.value as InquiryType })}
+          onChange={(e) => updateField('interest', e.target.value as InquiryType)}
           className={`${inputClass} cursor-pointer`}
         >
           {INQUIRY_OPTIONS.map((option) => (
@@ -275,12 +321,19 @@ export function ContactForm({
         <textarea
           id={`${formContext}-details`}
           rows={4}
+          maxLength={5000}
           value={values.details}
-          onChange={(e) => setValues({ ...values, details: e.target.value })}
+          onChange={(e) => updateField('details', e.target.value)}
           placeholder="Tell us about your event vision, timeline, sponsorship goals, or collaboration idea..."
+          aria-invalid={Boolean(errors.details)}
+          aria-describedby={errors.details ? `${formContext}-details-error` : undefined}
           className={`${inputClass} resize-y`}
         />
-        {errors.details && <p className="mt-1.5 text-xs text-[#E63946]">{errors.details}</p>}
+        {errors.details && (
+          <p id={`${formContext}-details-error`} className="mt-1.5 text-xs text-[#E63946]">
+            {errors.details}
+          </p>
+        )}
       </div>
 
       <button
@@ -293,7 +346,11 @@ export function ContactForm({
       </button>
 
       {submission.status === 'submitted' && (
-        <div className="p-4 border border-emerald-500/40 bg-emerald-950/30 flex items-start gap-3">
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-4 border border-emerald-500/40 bg-emerald-950/30 flex items-start gap-3"
+        >
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
           <div className="text-sm">
             <p className="font-semibold text-[#F5F2EC]">Inquiry sent successfully.</p>
@@ -306,14 +363,20 @@ export function ContactForm({
       )}
 
       {submission.status === 'stored' && (
-        <div className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3">
+        <div
+          role="alert"
+          className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3"
+        >
           <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <p className="text-sm text-[#F5F2EC]">{submission.message}</p>
         </div>
       )}
 
       {submission.status === 'unconfigured' && (
-        <div className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3">
+        <div
+          role="alert"
+          className="p-4 border border-[#E63946]/50 bg-[#151515] space-y-3"
+        >
           <div className="flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
             <div className="text-sm space-y-1">
@@ -338,7 +401,10 @@ export function ContactForm({
       )}
 
       {submission.status === 'error' && (
-        <div className="p-4 border border-[#E63946] bg-[#E63946]/10 flex items-start gap-3">
+        <div
+          role="alert"
+          className="p-4 border border-[#E63946] bg-[#E63946]/10 flex items-start gap-3"
+        >
           <AlertCircle className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
           <p className="text-sm text-[#F5F2EC]">{submission.message}</p>
         </div>
