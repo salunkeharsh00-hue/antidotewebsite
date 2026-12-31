@@ -2,14 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { SeoHead } from '../components/SeoHead';
 import { HeroSection } from '../sections/HeroSection';
-import { IntroSection } from '../sections/IntroSection';
+import { EventMarquee } from '../components/EventMarquee';
 import { StatsSection } from '../sections/StatsSection';
-import { ExperiencesSection } from '../sections/ExperiencesSection';
-import { FeaturedEventsSection } from '../sections/FeaturedEventsSection';
-import { WhyAntidoteSection } from '../sections/WhyAntidoteSection';
-import { PartnershipsSection } from '../sections/PartnershipsSection';
-import { CommunitySection } from '../sections/CommunitySection';
-import { FaqSection } from '../sections/FaqSection';
+import { HomeSectionHub } from '../components/HomeSectionHub';
 import { ContactSection } from '../sections/ContactSection';
 
 export function HomePage() {
@@ -30,14 +25,9 @@ export function HomePage() {
         description="Antidote Entertainment is a leading event management company in Pune. Music festivals, Holi celebrations, Garba nights, college events, nightlife, and brand activations."
       />
       <HeroSection />
-      <IntroSection />
+      <EventMarquee />
       <StatsSection />
-      <ExperiencesSection />
-      <FeaturedEventsSection />
-      <WhyAntidoteSection />
-      <PartnershipsSection />
-      <CommunitySection />
-      <FaqSection />
+      <HomeSectionHub />
       <ContactSection />
     </>
   );

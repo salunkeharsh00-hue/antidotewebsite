@@ -23,7 +23,7 @@ export function ContactSection() {
       : 'Event Management';
 
   return (
-    <section id="contact" className="bg-[#080808] py-20 sm:py-28">
+    <section id="contact" className="bg-[#080808] py-14 sm:py-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left info */}
@@ -32,7 +32,7 @@ export function ContactSection() {
               <div className="inline-flex items-center gap-3 mb-3">
                 <span className="w-6 h-[2px] bg-[#E63946]" />
                 <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
-                  09 / CONTACT US
+                  03 / CONTACT US
                 </span>
               </div>
               <h2 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.94] text-[#F5F2EC]">

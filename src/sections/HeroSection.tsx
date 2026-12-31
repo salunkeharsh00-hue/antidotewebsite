@@ -157,7 +157,7 @@ export function HeroSection() {
               ANTIDOTE ENTERTAINMENT · EST. PUNE
             </span>
             <a
-              href="#brand-intro"
+              href="#explore"
               className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#858585] hover:text-[#F5F2EC] transition-colors"
             >
               SCROLL TO EXPLORE
