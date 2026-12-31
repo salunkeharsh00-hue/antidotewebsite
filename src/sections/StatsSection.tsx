@@ -40,8 +40,12 @@ export function StatsSection() {
             <Reveal
               key={stat.id}
               delay={idx * 0.05}
-              className="p-6 sm:p-8 bg-[#0C0C0C] border border-[#262626] flex flex-col justify-between gap-4"
+              className="group relative overflow-hidden p-6 sm:p-8 bg-[#0C0C0C] border border-[#262626] hover:border-[#E63946]/60 transition-colors flex flex-col justify-between gap-4"
             >
+              <span
+                className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63946] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"
+                aria-hidden="true"
+              />
               <div className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#F5F2EC]">
                 <AnimatedCounter
                   target={stat.target}

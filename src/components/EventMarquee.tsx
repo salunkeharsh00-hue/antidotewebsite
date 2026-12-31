@@ -8,7 +8,7 @@ export function EventMarquee() {
   return (
     <>
       <div
-        className="border-y border-[#b82834] bg-[#E63946] py-3.5 overflow-hidden select-none"
+        className="border-y border-[#c92a37] bg-gradient-to-r from-[#d6323f] via-[#E63946] to-[#d6323f] py-3.5 overflow-hidden select-none shadow-lg shadow-black/30"
         aria-label="Interactive event archive — click any event name to view photos and reels"
       >
         <div className="animate-marquee items-center gap-8 sm:gap-10">

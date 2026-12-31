@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { hasMediaAsset } from '../utils/media';
+
+const HERO_STAGE_IMAGE = '/media-assets/experiences/festivals.jpg';
 
 export function HeroSection() {
   const [showTeaser, setShowTeaser] = useState(true);
@@ -17,50 +20,50 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-[#080808] flex flex-col justify-end pb-14 sm:pb-20 pt-28">
-      {/* Kinetic Stage-Light Canvas */}
+      {/* Atmospheric Festival Stage Canvas */}
       <motion.div
         style={prefersReducedMotion ? undefined : { y: yParallax, opacity: opacityFade }}
         className="absolute inset-0 z-0"
       >
         <div className="w-full h-full relative bg-[#080808] overflow-hidden">
-          {/* Animated volumetric festival beams */}
+          {hasMediaAsset(HERO_STAGE_IMAGE) && (
+            <img
+              src={HERO_STAGE_IMAGE}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-45 scale-[1.03]"
+            />
+          )}
+
+          {/* Subtle volumetric crimson & bone glow */}
           <motion.div
             animate={
               prefersReducedMotion
                 ? undefined
-                : { opacity: [0.55, 0.9, 0.55], scale: [1, 1.06, 1] }
+                : { opacity: [0.55, 0.85, 0.55], scale: [1, 1.04, 1] }
             }
-            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 68% 52% at 74% 24%, rgba(230, 57, 70, 0.30), transparent 62%), radial-gradient(ellipse 55% 48% at 18% 78%, rgba(245, 242, 236, 0.09), transparent 60%)',
+                'radial-gradient(ellipse 65% 50% at 76% 24%, rgba(230, 57, 70, 0.32), transparent 62%), radial-gradient(ellipse 50% 45% at 16% 78%, rgba(245, 242, 236, 0.08), transparent 60%)',
             }}
           />
 
-          {/* Diagonal stage spotlight sweep */}
+          {/* Refined diagonal spotlight sheen */}
           {!prefersReducedMotion && (
             <motion.div
-              animate={{ x: ['-12%', '12%', '-12%'], rotate: [-14, -8, -14] }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-1/3 left-1/4 w-[42vw] h-[160vh] bg-gradient-to-b from-[#E63946]/14 via-[#E63946]/4 to-transparent blur-3xl pointer-events-none"
+              animate={{ x: ['-10%', '10%', '-10%'], rotate: [-12, -8, -12] }}
+              transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-1/3 left-1/4 w-[38vw] h-[160vh] bg-gradient-to-b from-[#E63946]/14 via-[#E63946]/4 to-transparent blur-3xl pointer-events-none"
             />
           )}
-
-          {/* Architectural grid lines */}
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #242424 1px, transparent 1px), linear-gradient(to bottom, #242424 1px, transparent 1px)',
-              backgroundSize: '72px 72px',
-            }}
-          />
         </div>
 
-        {/* Dark vignette + grain overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-[#080808]/55" />
-        <div className="absolute inset-0 film-grain opacity-45 pointer-events-none" />
+        {/* Crisp editorial vignette protecting typography contrast */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/68 to-[#080808]/58" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/88 via-[#080808]/40 to-transparent" />
+        <div className="absolute inset-0 film-grain opacity-35 pointer-events-none" />
       </motion.div>
 
       {/* Main Foreground Content */}

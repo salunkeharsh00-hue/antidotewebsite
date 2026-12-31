@@ -114,7 +114,7 @@ export function HomeSectionHub() {
                     <Link
                       key={cat.id}
                       to={`/experiences#${cat.slug}`}
-                      className="group relative h-[220px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-5 flex flex-col justify-between"
+                      className="group relative h-[240px] overflow-hidden bg-[#151515] border border-[#262626] hover:border-[#E63946]/80 transition-colors p-5 flex flex-col justify-between"
                     >
                       {hasMediaAsset(cat.image) && (
                         <img
@@ -125,12 +125,16 @@ export function HomeSectionHub() {
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/65 to-[#080808]/25 group-hover:via-[#080808]/45 transition-all duration-500" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-[#080808]/20 group-hover:via-[#080808]/40 transition-all duration-500" />
+                      <span
+                        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63946] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20"
+                        aria-hidden="true"
+                      />
                       <div className="relative z-10 flex items-center justify-between">
-                        <span className="font-mono text-[11px] tracking-[0.2em] text-[#E63946] bg-[#080808]/85 px-2 py-0.5 border border-[#242424]">
+                        <span className="font-mono text-[10px] tracking-[0.2em] text-[#E63946] bg-[#080808]/75 backdrop-blur-md px-2.5 py-1 border border-[#F5F2EC]/12">
                           {cat.number}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#F5F2EC]/80 group-hover:text-[#E63946] transition-colors" />
+                        <ArrowUpRight className="w-4 h-4 text-[#F5F2EC]/80 group-hover:text-[#E63946] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
                       <div className="relative z-10 space-y-1">
                         <h3 className="font-display text-xl sm:text-2xl uppercase tracking-tight text-[#F5F2EC] leading-tight">
@@ -160,7 +164,7 @@ export function HomeSectionHub() {
                     return (
                       <article
                         key={event.slug}
-                        className="group relative h-[230px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-5 flex flex-col justify-between"
+                        className="group relative h-[245px] overflow-hidden bg-[#151515] border border-[#262626] hover:border-[#E63946]/80 transition-colors p-5 flex flex-col justify-between"
                       >
                         {hasMediaAsset(event.coverImage) && (
                           <img
@@ -172,10 +176,14 @@ export function HomeSectionHub() {
                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/40" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/70 to-[#080808]/35 group-hover:via-[#080808]/55 transition-all duration-500" />
+                        <span
+                          className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#E63946] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20"
+                          aria-hidden="true"
+                        />
 
                         <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-                          <span className="text-[#E63946] bg-[#080808]/80 px-2 py-0.5 border border-[#242424]">
+                          <span className="text-[#E63946] bg-[#080808]/75 backdrop-blur-md px-2.5 py-1 border border-[#F5F2EC]/12">
                             {event.category}
                           </span>
                           <span className="text-[#F5F2EC]/75">{event.year}</span>
