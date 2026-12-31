@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { ContactForm, type InquiryType } from '../components/ContactForm';
 import { Reveal } from '../components/Reveal';
@@ -103,6 +103,18 @@ export function ContactSection() {
                     >
                       Chat on WhatsApp <ArrowUpRight className="w-4 h-4" />
                     </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <Clock className="w-5 h-5 text-[#E63946] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#858585]">
+                      BUSINESS HOURS
+                    </p>
+                    <p className="text-sm sm:text-base text-[#F5F2EC] mt-0.5">
+                      {siteConfig.contact.officeHours}
+                    </p>
                   </div>
                 </div>
 

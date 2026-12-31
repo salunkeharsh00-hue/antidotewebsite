@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Radio, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
 export function HeroSection() {
@@ -81,20 +81,20 @@ export function HeroSection() {
             </div>
 
             {showTeaser && (
-              <div className="inline-flex items-center gap-3 border border-[#242424] bg-[#151515]/90 backdrop-blur-sm px-3.5 py-1.5">
-                <Radio className="w-3.5 h-3.5 text-[#E63946] animate-pulse" />
+              <div className="inline-flex items-center gap-2.5 border border-[#242424] bg-[#111111]/90 backdrop-blur-sm px-3.5 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E63946]" aria-hidden="true" />
                 <a
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5F2EC] hover:text-[#E63946] transition-colors"
+                  className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F5F2EC]/90 hover:text-[#E63946] transition-colors"
                 >
-                  UPCOMING DROP: <span className="text-[#E63946]">ANTIPRISM</span> SOON
+                  FEATURED IP · <span className="text-[#E63946]">ANTIPRISM</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setShowTeaser(false)}
-                  aria-label="Dismiss drop teaser"
+                  aria-label="Dismiss featured IP badge"
                   className="text-[#858585] hover:text-[#F5F2EC] cursor-pointer"
                 >
                   <X className="w-3 h-3" />
@@ -105,10 +105,10 @@ export function HeroSection() {
 
           {/* Headline */}
           <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-bold uppercase tracking-tight text-[#F5F2EC] text-[clamp(2.85rem,7.8vw,7.4rem)] leading-[0.92] max-w-6xl"
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-bold uppercase tracking-[-0.015em] text-[#F5F2EC] text-[clamp(2.6rem,6.1vw,5.8rem)] leading-[0.95] max-w-5xl"
           >
             WE DON&apos;T JUST HOST EVENTS.
             <br />
@@ -119,13 +119,13 @@ export function HeroSection() {
           {/* Supporting copy + CTAs */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-2">
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.2 }}
-              className="lg:col-span-6 text-base sm:text-lg lg:text-xl text-[#F5F2EC]/80 max-w-xl leading-relaxed"
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="lg:col-span-6 text-base sm:text-lg text-[#F5F2EC]/75 max-w-lg leading-relaxed font-normal"
             >
-              From electrifying festivals to unforgettable nightlife experiences, we bring people,
-              brands, music, and moments together.
+              A Pune-based event management and brand experience agency delivering music
+              festivals, cultural productions, nightlife IPs, and corporate showcases.
             </motion.p>
 
             <motion.div
@@ -151,17 +151,17 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Scroll indicator */}
-          <div className="pt-4 flex items-center justify-between border-t border-[#242424]/80">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#858585]">
-              ANTIDOTE ENTERTAINMENT · EST. PUNE
+          {/* Bottom baseline */}
+          <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#242424]/80">
+            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#858585]">
+              PUNE, MAHARASHTRA · LIVE ENTERTAINMENT &amp; BRAND EXPERIENCES
             </span>
             <a
               href="#explore"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#858585] hover:text-[#F5F2EC] transition-colors"
+              className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#858585] hover:text-[#F5F2EC] transition-colors"
             >
-              SCROLL TO EXPLORE
-              <ArrowDown className="w-3.5 h-3.5 text-[#E63946] animate-bounce" />
+              EXPLORE
+              <ArrowDown className="w-3.5 h-3.5 text-[#E63946]" />
             </a>
           </div>
         </div>

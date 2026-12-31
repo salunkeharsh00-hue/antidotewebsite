@@ -51,12 +51,12 @@ export function HomeSectionHub() {
   return (
     <section id="explore" className="bg-[#080808] py-14 sm:py-20 border-b border-[#242424]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Header + Section Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#242424]">
-          <div className="space-y-2">
+        {/* Header + Executive Underline Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#242424]">
+          <div className="space-y-2 pb-5">
             <div className="inline-flex items-center gap-3">
               <span className="w-6 h-[2px] bg-[#E63946]" />
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E63946]">
                 02 / EXPLORE ANTIDOTE
               </span>
             </div>
@@ -70,7 +70,7 @@ export function HomeSectionHub() {
           </div>
 
           <div
-            className="flex flex-wrap lg:flex-nowrap shrink-0 gap-2"
+            className="flex flex-wrap lg:flex-nowrap shrink-0 gap-1 sm:gap-5 -mb-[1px]"
             role="tablist"
             aria-label="Explore Antidote sections"
           >
@@ -83,10 +83,10 @@ export function HomeSectionHub() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`font-mono text-[11px] uppercase tracking-[0.15em] px-3.5 py-2.5 border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`font-mono text-[11px] uppercase tracking-[0.16em] px-2.5 sm:px-1 py-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#E63946] border-[#E63946] text-[#F5F2EC]'
-                      : 'bg-[#151515] border-[#242424] text-[#858585] hover:text-[#F5F2EC] hover:border-[#F5F2EC]/40'
+                      ? 'border-[#E63946] text-[#F5F2EC]'
+                      : 'border-transparent text-[#858585] hover:text-[#F5F2EC]'
                   }`}
                 >
                   {tab.label}

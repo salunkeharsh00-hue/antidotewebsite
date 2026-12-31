@@ -2,20 +2,32 @@ import { siteConfig } from '../data/siteConfig';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { Reveal } from '../components/Reveal';
 
+const FEATURED_VENUES_AND_PARTNERS = [
+  'antiSOCIAL Pune',
+  'AU Small Finance Bank',
+  'Rupee Capitals',
+  'Berlin Motors',
+  'Rajyog Lawns',
+  'TIPSY Kothrud',
+  'Kona Community Bar',
+  'The Green Hill Resort',
+  'It’s Street Coffee',
+];
+
 export function StatsSection() {
   return (
-    <section className="bg-[#151515] border-b border-[#242424]">
+    <section className="bg-[#0F0F0F] border-b border-[#242424]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-[#242424]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946] mb-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E63946] mb-1">
               01 / TRACK RECORD
             </p>
             <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC]">
               PROVEN SCALE ON GROUND.
             </h2>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858585] max-w-sm">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#858585] max-w-sm">
             Individual flagship event milestones, not unique combined attendees.
           </p>
         </div>
@@ -42,6 +54,23 @@ export function StatsSection() {
               </div>
             </Reveal>
           ))}
+        </div>
+
+        {/* Selected Venues & Partners Strip */}
+        <div className="mt-4 pt-6 border-t border-[#242424] flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#858585] shrink-0">
+            VENUES &amp; PARTNERS
+          </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {FEATURED_VENUES_AND_PARTNERS.map((name) => (
+              <span
+                key={name}
+                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F2EC]/70"
+              >
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
