@@ -12,6 +12,14 @@ const FEATURED_VENUES_AND_PARTNERS = [
   'Kona Community Bar',
   'The Green Hill Resort',
   'It’s Street Coffee',
+  'Mr Candles',
+  'Evara',
+  'Mr Kicks',
+  'Pixie Photobooth',
+  'Verzii',
+  'Kaushal Jewellery',
+  'KRA Jewellers',
+  'OG Shots',
 ];
 
 export function StatsSection() {
