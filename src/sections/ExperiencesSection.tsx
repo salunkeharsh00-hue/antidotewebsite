@@ -17,7 +17,7 @@ export function ExperiencesSection() {
                 </span>
               </div>
               <h2 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#F5F2EC] leading-[0.95]">
-                EXPERIENCES WE PRODUCE.
+                EXPERIENCES WE SERVE.
               </h2>
             </div>
 
