@@ -64,17 +64,24 @@ export function StatsSection() {
         </div>
 
         {/* Selected Venues & Partners Strip */}
-        <div className="bg-[#0C0C0C] border border-[#262626] px-6 py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E63946] shrink-0">
+        <div className="bg-[#0C0C0C] border border-[#262626] px-6 py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E63946] shrink-0 lg:pr-6 lg:border-r lg:border-[#262626]">
             VENUES &amp; PARTNERS
           </span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {FEATURED_VENUES_AND_PARTNERS.map((name) => (
-              <span
-                key={name}
-                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F2EC]/75"
-              >
-                {name}
+          <div className="flex flex-wrap items-center gap-y-2">
+            {FEATURED_VENUES_AND_PARTNERS.map((name, idx) => (
+              <span key={name} className="inline-flex items-center">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F2EC]/75">
+                  {name}
+                </span>
+                {idx < FEATURED_VENUES_AND_PARTNERS.length - 1 && (
+                  <span
+                    className="mx-3 sm:mx-4 text-[#E63946]/60 font-mono text-[11px]"
+                    aria-hidden="true"
+                  >
+                    |
+                  </span>
+                )}
               </span>
             ))}
           </div>
