@@ -2,6 +2,18 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { partnershipServices } from '../data/team';
 import { Reveal } from '../components/Reveal';
+import { hasMediaAsset } from '../utils/media';
+
+const PARTNER_TILE_IMAGES = [
+  '/media-assets/experiences/festivals.jpg',
+  '/media-assets/experiences/garba.jpg',
+  '/media-assets/experiences/activations.jpg',
+  '/media-assets/experiences/corporate.jpg',
+  '/media-assets/experiences/campus-stage.jpg',
+  '/media-assets/experiences/sundowner.jpg',
+  '/media-assets/experiences/nightlife.jpg',
+  '/media-assets/experiences/holi.jpg',
+];
 
 export function PartnershipsSection() {
   return (
@@ -45,23 +57,37 @@ export function PartnershipsSection() {
 
           <div className="lg:col-span-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#242424]">
-              {partnershipServices.map((service, idx) => (
-                <Reveal
-                  key={service}
-                  delay={idx * 0.04}
-                  className="p-6 bg-[#151515]/70 hover:bg-[#151515] border-r border-b border-[#242424] flex items-center justify-between gap-4 group transition-colors"
-                >
-                  <div className="space-y-1">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-[#858585]">
-                      0{idx + 1}
-                    </span>
-                    <p className="font-display text-xl uppercase tracking-wide text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
-                      {service}
-                    </p>
-                  </div>
-                  <Check className="w-4 h-4 text-[#E63946] shrink-0" />
-                </Reveal>
-              ))}
+              {partnershipServices.map((service, idx) => {
+                const img = PARTNER_TILE_IMAGES[idx % PARTNER_TILE_IMAGES.length];
+                return (
+                  <Reveal
+                    key={service}
+                    delay={idx * 0.04}
+                    className="relative overflow-hidden min-h-[112px] p-6 bg-[#151515] border-r border-b border-[#242424] flex items-center justify-between gap-4 group transition-colors"
+                  >
+                    {hasMediaAsset(img) && (
+                      <img
+                        src={img}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-all duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/90 via-[#080808]/75 to-[#080808]/60" />
+                    <div className="relative z-10 space-y-1">
+                      <span className="font-mono text-[10px] tracking-[0.2em] text-[#E63946]">
+                        0{idx + 1}
+                      </span>
+                      <p className="font-display text-xl uppercase tracking-wide text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
+                        {service}
+                      </p>
+                    </div>
+                    <Check className="relative z-10 w-4 h-4 text-[#E63946] shrink-0" />
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>

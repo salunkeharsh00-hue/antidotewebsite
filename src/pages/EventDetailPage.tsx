@@ -5,6 +5,7 @@ import { SeoHead } from '../components/SeoHead';
 import { EventGalleryModal } from '../components/EventGalleryModal';
 import { eventProjects } from '../data/events';
 import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
+import { hasMediaAsset } from '../utils/media';
 
 export function EventDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -49,32 +50,44 @@ export function EventDetailPage() {
             <ArrowLeft className="w-4 h-4" /> BACK TO OUR WORK
           </Link>
 
-          {/* Header */}
-          <div className="space-y-5 pb-10 border-b border-[#242424]">
-            <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-[0.2em]">
-              <span className="text-[#E63946]">{project.categoryDisplay}</span>
-              <span className="text-[#858585]">·</span>
-              <span className="text-[#858585]">{project.year}</span>
-            </div>
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-[#F5F2EC]">
-              {project.name}
-            </h1>
-            <p className="text-base sm:text-xl text-[#858585] max-w-3xl leading-relaxed">
-              {project.shortDesc}
-            </p>
-
-            {galleryEvent && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveGallery(galleryEvent)}
-                  className="inline-flex items-center gap-2.5 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer"
-                >
-                  <Images className="w-4 h-4" />
-                  VIEW EVENT PHOTOS &amp; REELS
-                </button>
-              </div>
+          {/* Atmospheric Header Banner */}
+          <div className="relative overflow-hidden border border-[#242424] bg-[#151515] p-7 sm:p-12 space-y-5">
+            {hasMediaAsset(project.coverImage) && (
+              <img
+                src={project.coverImage}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
             )}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/80 to-[#080808]/45" />
+
+            <div className="relative z-10 space-y-5">
+              <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-[0.2em]">
+                <span className="text-[#E63946]">{project.categoryDisplay}</span>
+                <span className="text-[#F5F2EC]/50">·</span>
+                <span className="text-[#F5F2EC]/80">{project.year}</span>
+              </div>
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-[#F5F2EC]">
+                {project.name}
+              </h1>
+              <p className="text-base sm:text-xl text-[#F5F2EC]/80 max-w-3xl leading-relaxed">
+                {project.shortDesc}
+              </p>
+
+              {galleryEvent && (
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveGallery(galleryEvent)}
+                    className="inline-flex items-center gap-2.5 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer"
+                  >
+                    <Images className="w-4 h-4" />
+                    VIEW EVENT PHOTOS &amp; REELS
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Event Spec Grid */}

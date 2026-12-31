@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { whyAntidoteItems } from '../data/team';
 import { Reveal } from '../components/Reveal';
+import { hasMediaAsset } from '../utils/media';
+
+const PILLAR_IMAGES = [
+  '/media-assets/experiences/festivals.jpg',
+  '/media-assets/experiences/corporate.jpg',
+  '/media-assets/experiences/campus-stage.jpg',
+  '/media-assets/experiences/activations.jpg',
+  '/media-assets/experiences/sundowner.jpg',
+  '/media-assets/experiences/nightlife.jpg',
+];
 
 export function WhyAntidoteSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -30,15 +40,27 @@ export function WhyAntidoteSection() {
             </Reveal>
 
             {/* Live active strength spotlight */}
-            <div className="hidden lg:block bg-[#080808] border border-[#242424] p-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#E63946]">
-                  ACTIVE PILLAR · {current.number}/06
-                </span>
-                <span className="w-2 h-2 bg-[#E63946]" />
+            <div className="hidden lg:block relative overflow-hidden bg-[#080808] border border-[#242424] min-h-[210px] p-6 space-y-3">
+              {hasMediaAsset(PILLAR_IMAGES[activeIdx]) && (
+                <img
+                  key={PILLAR_IMAGES[activeIdx]}
+                  src={PILLAR_IMAGES[activeIdx]}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/55" />
+              <div className="relative z-10 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#E63946] bg-[#080808]/80 px-2.5 py-1 border border-[#242424]">
+                    ACTIVE PILLAR · {current.number}/06
+                  </span>
+                  <span className="w-2 h-2 bg-[#E63946]" />
+                </div>
+                <p className="font-display text-2xl uppercase text-[#F5F2EC]">{current.title}</p>
+                <p className="text-sm text-[#F5F2EC]/80 leading-relaxed">{current.description}</p>
               </div>
-              <p className="font-display text-2xl uppercase text-[#F5F2EC]">{current.title}</p>
-              <p className="text-sm text-[#858585] leading-relaxed">{current.description}</p>
             </div>
           </div>
 

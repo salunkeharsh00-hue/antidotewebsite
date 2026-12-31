@@ -55,8 +55,8 @@ export const eventProjects: EventProject[] = [
     variant: 'holi',
     shortDesc:
       'Pune’s high-energy open-air Holi festival IP uniting organic colors, mainstage DJ sets, rain dance zones, and massive youth crowds.',
-    coverImage: '/media-assets/events/rangrezia/cover.webp',
-    coverHint: 'public/media-assets/events/rangrezia/cover.webp',
+    coverImage: '/media-assets/experiences/holi.jpg',
+    coverHint: 'public/media-assets/experiences/holi.jpg',
     videoUrl: '/media-assets/events/rangrezia/highlight.mp4',
     videoHint: 'public/media-assets/events/rangrezia/highlight.mp4',
     gallery: [
@@ -102,8 +102,8 @@ export const eventProjects: EventProject[] = [
     variant: 'garba',
     shortDesc:
       'A signature Navratri celebration blending traditional Garba rhythms, live folk energy, and large-scale venue production across Pune.',
-    coverImage: '/media-assets/events/garba-jalsa/cover.webp',
-    coverHint: 'public/media-assets/events/garba-jalsa/cover.webp',
+    coverImage: '/media-assets/experiences/garba.jpg',
+    coverHint: 'public/media-assets/experiences/garba.jpg',
     videoUrl: '/media-assets/events/garba-jalsa/highlight.mp4',
     videoHint: 'public/media-assets/events/garba-jalsa/highlight.mp4',
     gallery: [
@@ -149,8 +149,8 @@ export const eventProjects: EventProject[] = [
     variant: 'campus',
     shortDesc:
       'High-octane welcome nights and themed freshers parties crafted for Pune’s vibrant college student community.',
-    coverImage: '/media-assets/events/freshers/cover.webp',
-    coverHint: 'public/media-assets/events/freshers/cover.webp',
+    coverImage: '/media-assets/experiences/college.jpg',
+    coverHint: 'public/media-assets/experiences/college.jpg',
     gallery: [
       {
         src: '/media-assets/events/freshers/gallery-1.webp',
@@ -194,8 +194,8 @@ export const eventProjects: EventProject[] = [
     variant: 'nightlife',
     shortDesc:
       'After-dark club nights, themed editions (Halloween, Diwali, SNKRHOOD, HOH & upcoming ANTIPRISM), and curated DJ showcases.',
-    coverImage: '/media-assets/events/nightlife/cover.webp',
-    coverHint: 'public/media-assets/events/nightlife/cover.webp',
+    coverImage: '/media-assets/experiences/nightlife.jpg',
+    coverHint: 'public/media-assets/experiences/nightlife.jpg',
     gallery: [
       {
         src: '/media-assets/events/nightlife/gallery-1.webp',
@@ -239,8 +239,8 @@ export const eventProjects: EventProject[] = [
     variant: 'campus',
     shortDesc:
       'End-to-end campus festival production, concert nights, and on-ground student engagement activations across Pune institutions.',
-    coverImage: '/media-assets/events/campus/cover.webp',
-    coverHint: 'public/media-assets/events/campus/cover.webp',
+    coverImage: '/media-assets/experiences/campus-stage.jpg',
+    coverHint: 'public/media-assets/experiences/campus-stage.jpg',
     gallery: [
       {
         src: '/media-assets/events/campus/gallery-1.webp',
@@ -284,8 +284,8 @@ export const eventProjects: EventProject[] = [
     variant: 'sundowner',
     shortDesc:
       'Curated golden-hour rooftop gatherings blending afro-house, melodic grooves, boutique hospitality, and sunset production.',
-    coverImage: '/media-assets/events/aftersun/cover.webp',
-    coverHint: 'public/media-assets/events/aftersun/cover.webp',
+    coverImage: '/media-assets/experiences/sundowner.jpg',
+    coverHint: 'public/media-assets/experiences/sundowner.jpg',
     gallery: [
       {
         src: '/media-assets/experiences/sundowner.webp',
@@ -324,7 +324,7 @@ export const eventProjects: EventProject[] = [
     variant: 'activation',
     shortDesc:
       'Custom on-ground activations, product showcases, and creator-amplified touchpoints embedded within high-footfall live events.',
-    coverImage: '/media-assets/experiences/activations.webp',
+    coverImage: '/media-assets/experiences/activations.jpg',
     coverHint: 'public/media-assets/experiences/activations.webp',
     gallery: [
       {
@@ -364,8 +364,8 @@ export const eventProjects: EventProject[] = [
     variant: 'festival',
     shortDesc:
       'Full-scale concert production, headline artist showcases, and audio-visual stage experiences engineered for Pune live music audiences.',
-    coverImage: '/media-assets/experiences/festivals.webp',
-    coverHint: 'public/media-assets/experiences/festivals.webp',
+    coverImage: '/media-assets/experiences/festivals.jpg',
+    coverHint: 'public/media-assets/experiences/festivals.jpg',
     gallery: [
       {
         src: '/media-assets/experiences/festivals.webp',

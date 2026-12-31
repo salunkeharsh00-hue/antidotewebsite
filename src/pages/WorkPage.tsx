@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal';
 import { EventGalleryModal } from '../components/EventGalleryModal';
 import { eventProjects, filterCategories, type EventFilterCategory } from '../data/events';
 import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
+import { hasMediaAsset } from '../utils/media';
 
 export function WorkPage() {
   const [activeFilter, setActiveFilter] = useState<EventFilterCategory>('All');
@@ -53,19 +54,35 @@ export function WorkPage() {
             })}
           </div>
 
-          {/* Editorial Grid (photos moved to revolving bar & modal) */}
+          {/* Editorial Grid with Custom Artwork Backdrops */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, idx) => {
               const galleryEvent = findMarqueeEventBySlug(project.slug);
+              const showImage = hasMediaAsset(project.coverImage);
+
               return (
                 <Reveal key={project.slug} delay={idx * 0.04}>
-                  <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8 group">
-                    <div className="space-y-3">
+                  <article className="relative h-full min-h-[280px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8 group">
+                    {showImage && (
+                      <img
+                        src={project.coverImage}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/45 group-hover:via-[#080808]/60 transition-all duration-500" />
+
+                    <div className="relative z-10 space-y-3">
                       <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
-                        <span className="text-[#E63946]">{project.category}</span>
-                        <span className="text-[#858585]">{project.year}</span>
+                        <span className="text-[#E63946] bg-[#080808]/80 backdrop-blur-sm px-2.5 py-1 border border-[#242424]">
+                          {project.category}
+                        </span>
+                        <span className="text-[#F5F2EC]/75">{project.year}</span>
                       </div>
-                      <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC]">
+                      <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC] pt-1">
                         <Link
                           to={`/work/${project.slug}`}
                           className="hover:text-[#E63946] transition-colors"
@@ -73,11 +90,13 @@ export function WorkPage() {
                           {project.name}
                         </Link>
                       </h2>
-                      <p className="text-sm text-[#858585] leading-relaxed">{project.shortDesc}</p>
+                      <p className="text-sm text-[#F5F2EC]/80 leading-relaxed">
+                        {project.shortDesc}
+                      </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#242424] flex flex-wrap items-center justify-between gap-3">
-                      <span className="font-mono text-[11px] text-[#858585] truncate pr-2">
+                    <div className="relative z-10 pt-4 border-t border-[#F5F2EC]/15 flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono text-[11px] text-[#F5F2EC]/70 truncate pr-2">
                         {project.milestoneTag}
                       </span>
 

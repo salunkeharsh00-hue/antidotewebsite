@@ -5,6 +5,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 import { experienceCategories } from '../data/experiences';
+import { hasMediaAsset } from '../utils/media';
 
 export function ExperiencesPage() {
   const location = useLocation();
@@ -81,18 +82,31 @@ export function ExperiencesPage() {
               </Reveal>
 
               <Reveal delay={0.06} className="lg:col-span-6">
-                <div className="bg-[#151515] border border-[#242424] p-6 sm:p-8 space-y-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F5F2EC]">
-                    WHAT WE OFFER
-                  </p>
-                  <ul className="space-y-3">
-                    {service.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-[#858585]">
-                        <Check className="w-4 h-4 text-[#E63946] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="relative overflow-hidden bg-[#151515] border border-[#242424] p-6 sm:p-8 space-y-4">
+                  {hasMediaAsset(service.image) && (
+                    <img
+                      src={service.image}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover opacity-35"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/80 to-[#080808]/65" />
+                  <div className="relative z-10 space-y-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E63946]">
+                      WHAT WE OFFER
+                    </p>
+                    <ul className="space-y-3">
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-sm text-[#F5F2EC]/85">
+                          <Check className="w-4 h-4 text-[#E63946] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </Reveal>
             </div>

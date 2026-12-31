@@ -6,6 +6,16 @@ import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 import { teamRoles } from '../data/team';
 import { siteConfig } from '../data/siteConfig';
+import { hasMediaAsset } from '../utils/media';
+
+const ROLE_IMAGES: Record<string, string> = {
+  'campus-ambassador': '/media-assets/experiences/community-ambassadors.jpg',
+  'event-promoters': '/media-assets/experiences/nightlife.jpg',
+  'social-promoters': '/media-assets/experiences/sundowner.jpg',
+  'on-ground-marketing': '/media-assets/experiences/campus-stage.jpg',
+  'pr-marketing': '/media-assets/experiences/corporate.jpg',
+  'creative-team': '/media-assets/experiences/community-creative.jpg',
+};
 
 interface ApplicationForm {
   fullName: string;
@@ -196,37 +206,52 @@ export function JoinTeamPage() {
       <section className="bg-[#080808] py-16 sm:py-24 border-b border-[#242424]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {teamRoles.map((role, idx) => (
-              <Reveal key={role.id} delay={idx * 0.05}>
-                <div className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-7 flex flex-col justify-between gap-6">
-                  <div className="space-y-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E63946]">
-                      {role.tag}
-                    </span>
-                    <h2 className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC]">
-                      {role.title}
-                    </h2>
-                    <p className="text-sm text-[#858585] leading-relaxed">{role.summary}</p>
-                    <ul className="space-y-2 pt-2">
-                      {role.perks.map((perk) => (
-                        <li key={perk} className="flex items-start gap-2 text-xs text-[#F5F2EC]/80">
-                          <Check className="w-3.5 h-3.5 text-[#E63946] shrink-0 mt-0.5" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+            {teamRoles.map((role, idx) => {
+              const roleImg = ROLE_IMAGES[role.id];
+              return (
+                <Reveal key={role.id} delay={idx * 0.05}>
+                  <div className="relative h-full min-h-[320px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-7 flex flex-col justify-between gap-6 group">
+                    {hasMediaAsset(roleImg) && (
+                      <img
+                        src={roleImg}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-55 transition-all duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/55" />
 
-                  <button
-                    type="button"
-                    onClick={() => selectRoleAndScroll(role.title)}
-                    className="w-full py-3 border border-[#242424] hover:border-[#E63946] hover:bg-[#E63946] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
-                  >
-                    APPLY FOR THIS ROLE
-                  </button>
-                </div>
-              </Reveal>
-            ))}
+                    <div className="relative z-10 space-y-4">
+                      <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[#E63946] bg-[#080808]/80 px-2.5 py-1 border border-[#242424]">
+                        {role.tag}
+                      </span>
+                      <h2 className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC]">
+                        {role.title}
+                      </h2>
+                      <p className="text-sm text-[#F5F2EC]/80 leading-relaxed">{role.summary}</p>
+                      <ul className="space-y-2 pt-2">
+                        {role.perks.map((perk) => (
+                          <li key={perk} className="flex items-start gap-2 text-xs text-[#F5F2EC]/85">
+                            <Check className="w-3.5 h-3.5 text-[#E63946] shrink-0 mt-0.5" />
+                            <span>{perk}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => selectRoleAndScroll(role.title)}
+                      className="relative z-10 w-full py-3 border border-[#F5F2EC]/25 bg-[#080808]/75 hover:border-[#E63946] hover:bg-[#E63946] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
+                    >
+                      APPLY FOR THIS ROLE
+                    </button>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

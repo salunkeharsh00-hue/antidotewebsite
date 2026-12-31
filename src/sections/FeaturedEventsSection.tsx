@@ -5,6 +5,7 @@ import { eventProjects } from '../data/events';
 import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
 import { Reveal } from '../components/Reveal';
 import { EventGalleryModal } from '../components/EventGalleryModal';
+import { hasMediaAsset } from '../utils/media';
 
 export function FeaturedEventsSection() {
   const [activeGallery, setActiveGallery] = useState<MarqueeEvent | null>(null);
@@ -45,23 +46,40 @@ export function FeaturedEventsSection() {
                 ? 'lg:col-span-5'
                 : 'lg:col-span-4';
             const galleryEvent = findMarqueeEventBySlug(event.slug);
+            const showImage = hasMediaAsset(event.coverImage);
 
             return (
               <Reveal key={event.slug} delay={idx * 0.06} className={`${spanClass} group`}>
-                <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946]/80 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8">
-                  <div className="space-y-3">
+                <article className="relative h-full min-h-[280px] sm:min-h-[300px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946]/80 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8">
+                  {showImage && (
+                    <img
+                      src={event.coverImage}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/45 group-hover:via-[#080808]/60 transition-all duration-500" />
+
+                  <div className="relative z-10 space-y-3">
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
-                      <span className="text-[#E63946]">{event.categoryDisplay}</span>
-                      <span className="text-[#858585]">{event.year}</span>
+                      <span className="text-[#E63946] bg-[#080808]/80 backdrop-blur-sm px-2.5 py-1 border border-[#242424]">
+                        {event.categoryDisplay}
+                      </span>
+                      <span className="text-[#F5F2EC]/75">{event.year}</span>
                     </div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC] pt-2">
                       {event.name}
                     </h3>
-                    <p className="text-sm text-[#858585] leading-relaxed">{event.shortDesc}</p>
+                    <p className="text-sm text-[#F5F2EC]/80 leading-relaxed max-w-xl">
+                      {event.shortDesc}
+                    </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#242424] flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] text-[#858585]">
+                  <div className="relative z-10 pt-4 border-t border-[#F5F2EC]/15 flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] text-[#F5F2EC]/70">
                       {event.milestoneTag}
                     </span>
 

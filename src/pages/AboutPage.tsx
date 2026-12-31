@@ -5,6 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 import { StatsSection } from '../sections/StatsSection';
 import { timelineMilestones } from '../data/team';
+import { hasMediaAsset } from '../utils/media';
 
 export function AboutPage() {
   return (
@@ -58,29 +59,47 @@ export function AboutPage() {
             {[
               {
                 tag: 'OUR VISION',
+                image: '/media-assets/experiences/festivals.jpg',
                 title: 'SHAPE THE CITY’S PULSE.',
                 text: 'To stand as Pune’s most trusted creative entertainment powerhouse—setting new benchmarks for festivals, campus culture, nightlife IPs, and experiential brand storytelling.',
               },
               {
                 tag: 'OUR MISSION',
+                image: '/media-assets/experiences/campus-stage.jpg',
                 title: 'IDEAS INTO LIVE IMPACT.',
                 text: 'To craft high-energy, safe, and memorable live experiences that empower artists, excite youth audiences, and deliver measurable cultural value to partner brands.',
               },
               {
                 tag: 'OUR APPROACH',
+                image: '/media-assets/experiences/community-creative.jpg',
                 title: 'CONCEPT TO SHOW-CALL.',
                 text: 'Every event starts with a sharp identity, backed by disciplined production timelines, curated talent, creator amplification, and hands-on venue leadership.',
               },
             ].map((card, idx) => (
               <Reveal key={card.tag} delay={idx * 0.06}>
-                <div className="h-full bg-[#080808] border border-[#242424] p-7 sm:p-8 space-y-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#E63946]">
-                    {card.tag}
-                  </span>
-                  <h3 className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC]">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#858585] leading-relaxed">{card.text}</p>
+                <div className="relative h-full min-h-[260px] overflow-hidden bg-[#080808] border border-[#242424] hover:border-[#E63946] transition-colors p-7 sm:p-8 space-y-4 group">
+                  {hasMediaAsset(card.image) && (
+                    <img
+                      src={card.image}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-50 transition-all duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/60" />
+                  <div className="relative z-10 space-y-4">
+                    <span className="inline-block font-mono text-xs uppercase tracking-[0.2em] text-[#E63946] bg-[#080808]/80 px-2.5 py-1 border border-[#242424]">
+                      {card.tag}
+                    </span>
+                    <h3 className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC]">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#F5F2EC]/80 leading-relaxed">
+                      {card.text}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             ))}

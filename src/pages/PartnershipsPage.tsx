@@ -4,11 +4,13 @@ import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 import { ContactForm } from '../components/ContactForm';
 import { partnershipServices } from '../data/team';
+import { hasMediaAsset } from '../utils/media';
 
 const COLLABORATION_PILLARS = [
   {
     number: '01',
     title: 'Sponsorship Opportunities',
+    image: '/media-assets/experiences/festivals.jpg',
     description:
       'Title, Co-Powered, and Category Sponsorship tiers across flagship IPs like Rangrezia Holi, Garba Jalsa, and upcoming nightlife drops.',
     deliverables: ['Stage & gate brand dominance', 'VIP hospitality passes', 'Digital & ticketing co-branding'],
@@ -16,6 +18,7 @@ const COLLABORATION_PILLARS = [
   {
     number: '02',
     title: 'Brand Partnerships & Activations',
+    image: '/media-assets/experiences/activations.jpg',
     description:
       'Custom experiential pop-ups, product sampling zones, interactive photo booths, and immersive brand worlds inside live festival venues.',
     deliverables: ['Custom booth fabrication', 'Dedicated promo crew', 'Direct product trial with youth crowds'],
@@ -23,6 +26,7 @@ const COLLABORATION_PILLARS = [
   {
     number: '03',
     title: 'College Collaborations',
+    image: '/media-assets/experiences/campus-stage.jpg',
     description:
       'Reach thousands of Pune college students through campus fests, freshers nights, inter-college promotions, and student ambassador networks.',
     deliverables: ['Campus-wide sampling & stalls', 'Student committee integrations', 'Campus ambassador seeding'],
@@ -30,6 +34,7 @@ const COLLABORATION_PILLARS = [
   {
     number: '04',
     title: 'Artist Management & Collaborations',
+    image: '/media-assets/experiences/sundowner.jpg',
     description:
       'Stage bookings, curated club tours, technical production support, and brand-backed artist showcases for DJs, singers, and live performers.',
     deliverables: ['Headline & support slot curation', 'Technical & hospitality rider execution', 'Co-branded promo reels'],
@@ -37,6 +42,7 @@ const COLLABORATION_PILLARS = [
   {
     number: '05',
     title: 'Influencer Marketing',
+    image: '/media-assets/experiences/community-creative.jpg',
     description:
       'Authentic creator collaborations across Pune’s lifestyle, music, and campus creators—combining pre-event buzz with live story coverage.',
     deliverables: ['Creator guestlist & VIP hosting', 'Collab Reels & meme formats', 'Trackable campaign amplification'],
@@ -44,6 +50,7 @@ const COLLABORATION_PILLARS = [
   {
     number: '06',
     title: 'Promotional Campaigns',
+    image: '/media-assets/experiences/corporate.jpg',
     description:
       '360-degree launch sprints combining digital reels, WhatsApp community drops, campus posters, and high-energy guerrilla moments.',
     deliverables: ['Launch teaser production', 'City-wide promoter mobilization', 'Post-event aftermovie recaps'],
@@ -70,18 +77,32 @@ export function PartnershipsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {COLLABORATION_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.number} delay={idx * 0.05}>
-                <div className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <span className="font-mono text-xs tracking-[0.2em] text-[#E63946]">
+                <div className="relative h-full min-h-[300px] overflow-hidden bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-7 space-y-5 flex flex-col justify-between group">
+                  {hasMediaAsset(pillar.image) && (
+                    <img
+                      src={pillar.image}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-55 transition-all duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/55" />
+
+                  <div className="relative z-10 space-y-3">
+                    <span className="inline-block font-mono text-xs tracking-[0.2em] text-[#E63946] bg-[#080808]/80 px-2 py-0.5 border border-[#242424]">
                       {pillar.number}
                     </span>
                     <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC]">
                       {pillar.title}
                     </h2>
-                    <p className="text-sm text-[#858585] leading-relaxed">{pillar.description}</p>
+                    <p className="text-sm text-[#F5F2EC]/80 leading-relaxed">
+                      {pillar.description}
+                    </p>
                   </div>
 
-                  <ul className="pt-4 border-t border-[#242424] space-y-2">
+                  <ul className="relative z-10 pt-4 border-t border-[#F5F2EC]/15 space-y-2">
                     {pillar.deliverables.map((item) => (
                       <li key={item} className="flex items-center gap-2.5 text-xs text-[#F5F2EC]/85">
                         <Check className="w-3.5 h-3.5 text-[#E63946] shrink-0" />
