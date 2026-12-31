@@ -20,7 +20,7 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-01.mp4',
     title: 'Garba Jalsa — Crowd Energy Reel',
     tag: 'REEL · GARBA JALSA',
-    caption: 'Upload your Garba Jalsa recap reel from @antidotentertainment.',
+    caption: 'High-energy crowd moments from Garba Jalsa in Pune.',
   },
   {
     id: 'ig-2',
@@ -30,7 +30,7 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-02.webp',
     title: 'Rangrezia Holi Mainstage',
     tag: 'PHOTO · HOLI',
-    caption: 'Upload your Rangrezia Holi celebration mainstage photograph.',
+    caption: 'Open-air mainstage atmosphere from Rangrezia Holi Celebration.',
   },
   {
     id: 'ig-3',
@@ -41,7 +41,7 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-03.mp4',
     title: 'ANTIPRISM Teaser Visual',
     tag: 'REEL · UPCOMING',
-    caption: 'Upload your ANTIPRISM / nightlife teaser video.',
+    caption: 'Teaser visual for the upcoming ANTIPRISM drop.',
   },
   {
     id: 'ig-4',
@@ -51,7 +51,7 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-04.webp',
     title: 'Aftersun Sundowner Session',
     tag: 'PHOTO · SUNDOWNER',
-    caption: 'Upload your rooftop & sundowner photography.',
+    caption: 'Golden-hour grooves from our rooftop sundowner series.',
   },
   {
     id: 'ig-5',
@@ -61,7 +61,7 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-05.webp',
     title: 'Campus Freshers Spotlight',
     tag: 'PHOTO · CAMPUS',
-    caption: 'Upload your Pune college freshers party moments.',
+    caption: 'Spotlight moments from Pune college freshers nights.',
   },
   {
     id: 'ig-6',
@@ -72,6 +72,6 @@ export const instagramMedia: InstagramMediaItem[] = [
     hint: 'public/media-assets/instagram/ig-06.mp4',
     title: 'SNKRHOOD & Nightlife Aftermovie',
     tag: 'REEL · NIGHTLIFE',
-    caption: 'Upload your nightlife club takeover aftermovie clip.',
+    caption: 'Late-night takeover energy across Pune nightlife venues.',
   },
 ];

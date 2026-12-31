@@ -190,7 +190,7 @@ export function MediaFrame({
               {label || alt}
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#858585]">
-              VISUAL ARCHIVE · AWAITING ORIGINAL MEDIA
+              ANTIDOTE ENTERTAINMENT · PUNE
             </p>
           </div>
         </div>

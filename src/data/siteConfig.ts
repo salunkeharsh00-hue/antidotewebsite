@@ -26,10 +26,11 @@ export const siteConfig = {
     addressLine: 'Pune, Maharashtra, India',
   },
 
-  /** Contact submissions use the Vercel API; team applications remain unconfigured. */
+  /** Contact and team application submissions use Vercel API routes (Supabase + Resend). */
   formBackend: {
-    endpointUrl: '',
+    endpointUrl: '/api/apply',
     contactEndpointUrl: '/api/contact',
+    applyEndpointUrl: '/api/apply',
     providerLabel: 'Vercel API (Supabase + Resend)',
   },
 

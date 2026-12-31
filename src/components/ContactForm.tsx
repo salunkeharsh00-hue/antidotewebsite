@@ -118,11 +118,19 @@ export function ContactForm({
           website: honeypot,
         }),
       });
-      const result = (await response.json()) as {
-        code?: string;
-        error?: string;
-        stored?: boolean;
-      };
+      const rawText = await response.text();
+      let result: { code?: string; error?: string; stored?: boolean } = {};
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText) as {
+            code?: string;
+            error?: string;
+            stored?: boolean;
+          };
+        } catch {
+          result = {};
+        }
+      }
       if (!response.ok) {
         if (result.code === 'not_configured') {
           setSubmission({ status: 'unconfigured', mailtoHref: buildMailtoHref() });

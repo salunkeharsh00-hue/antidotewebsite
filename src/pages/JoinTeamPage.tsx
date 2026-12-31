@@ -35,10 +35,12 @@ export function JoinTeamPage() {
     whyAntidote: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ApplicationForm, string>>>({});
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<
     | { type: 'idle' }
     | { type: 'submitting' }
     | { type: 'submitted' }
+    | { type: 'stored'; message: string }
     | { type: 'unconfigured'; mailtoHref: string }
     | { type: 'error'; message: string }
   >({ type: 'idle' });
@@ -59,43 +61,50 @@ export function JoinTeamPage() {
 
   const validate = () => {
     const next: Partial<Record<keyof ApplicationForm, string>> = {};
-    if (!form.fullName.trim()) next.fullName = 'Full name is required.';
+    if (!form.fullName.trim() || form.fullName.trim().length < 2) {
+      next.fullName = 'Full name is required.';
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = 'Enter a valid email address.';
     }
-    if (form.phone.replace(/\D/g, '').length < 10) {
+    const digits = form.phone.replace(/\D/g, '');
+    if (!/^[+\d().\s-]+$/.test(form.phone.trim()) || digits.length < 10 || digits.length > 15) {
       next.phone = 'Enter a valid 10-digit phone number.';
     }
-    if (!form.collegeOrCityArea.trim()) {
+    if (form.age.trim() && !/^\d{1,2}$/.test(form.age.trim())) {
+      next.age = 'Enter age in digits (e.g. 20).';
+    }
+    if (!form.collegeOrCityArea.trim() || form.collegeOrCityArea.trim().length < 2) {
       next.collegeOrCityArea = 'Please enter your college or Pune area.';
     }
     if (!form.whyAntidote.trim() || form.whyAntidote.trim().length < 10) {
-      next.whyAntidote = 'Tell us briefly about your interest or experience.';
+      next.whyAntidote = 'Tell us briefly about your interest or experience (min 10 characters).';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
+  };
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `[Team Application] ${form.role} — ${form.fullName}`
+    );
+    const body = encodeURIComponent(
+      `Full Name: ${form.fullName}\nRole: ${form.role}\nEmail: ${form.email}\nPhone: ${form.phone}\nAge: ${
+        form.age || 'N/A'
+      }\nCollege / Area: ${form.collegeOrCityArea}\nInstagram: ${
+        form.instagramHandle || 'N/A'
+      }\n\nPitch:\n${form.whyAntidote}`
+    );
+    return `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    const endpoint = siteConfig.formBackend.endpointUrl.trim();
+    const endpoint = siteConfig.formBackend.applyEndpointUrl.trim();
     if (!endpoint) {
-      const subject = encodeURIComponent(
-        `[Team Application] ${form.role} — ${form.fullName}`
-      );
-      const body = encodeURIComponent(
-        `Full Name: ${form.fullName}\nRole: ${form.role}\nEmail: ${form.email}\nPhone: ${form.phone}\nAge: ${
-          form.age || 'N/A'
-        }\nCollege / Area: ${form.collegeOrCityArea}\nInstagram: ${
-          form.instagramHandle || 'N/A'
-        }\n\nPitch:\n${form.whyAntidote}`
-      );
-      setStatus({
-        type: 'unconfigured',
-        mailtoHref: `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`,
-      });
+      setStatus({ type: 'unconfigured', mailtoHref: buildMailtoHref() });
       return;
     }
 
@@ -104,9 +113,37 @@ export function JoinTeamPage() {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ source: 'Join Team Application', ...form }),
+        body: JSON.stringify({ ...form, website: honeypot }),
       });
-      if (!res.ok) throw new Error(`Submission failed (${res.status})`);
+      const rawText = await res.text();
+      let result: { code?: string; error?: string; stored?: boolean } = {};
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText) as {
+            code?: string;
+            error?: string;
+            stored?: boolean;
+          };
+        } catch {
+          result = {};
+        }
+      }
+      if (!res.ok) {
+        if (result.code === 'not_configured') {
+          setStatus({ type: 'unconfigured', mailtoHref: buildMailtoHref() });
+          return;
+        }
+        if (result.stored) {
+          setStatus({
+            type: 'stored',
+            message:
+              result.error ||
+              'Your application was saved, but the notification email could not be sent. Please do not submit it again.',
+          });
+          return;
+        }
+        throw new Error(result.error || `Submission failed (${res.status})`);
+      }
       setStatus({ type: 'submitted' });
       setForm({
         fullName: '',
@@ -199,6 +236,17 @@ export function JoinTeamPage() {
             noValidate
             className="bg-[#080808] border border-[#242424] p-6 sm:p-10 space-y-5"
           >
+            <label className="absolute -left-[9999px]" aria-hidden="true">
+              Leave this field empty
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
+            </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label htmlFor="join-name" className={labelClass}>
@@ -261,6 +309,7 @@ export function JoinTeamPage() {
                   placeholder="e.g. 20"
                   className={inputClass}
                 />
+                {errors.age && <p className="mt-1.5 text-xs text-[#E63946]">{errors.age}</p>}
               </div>
 
               <div>
@@ -351,6 +400,13 @@ export function JoinTeamPage() {
                     onboarding batch.
                   </p>
                 </div>
+              </div>
+            )}
+
+            {status.type === 'stored' && (
+              <div className="p-4 border border-amber-500/40 bg-amber-950/20 flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <p className="text-sm text-[#F5F2EC]">{status.message}</p>
               </div>
             )}
 

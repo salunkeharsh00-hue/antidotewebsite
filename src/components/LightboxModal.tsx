@@ -111,14 +111,13 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
                     )}
                   </div>
                   <p className="font-display text-xl uppercase text-[#F5F2EC]">
-                    Original Media Not Uploaded Yet
+                    Preview Coming Soon
                   </p>
                   <p className="text-sm text-[#858585]">
-                    Place your genuine {item.type === 'video' ? 'video reel' : 'event photograph'} at{' '}
-                    <code className="text-[#F5F2EC] bg-[#151515] px-1.5 py-0.5 border border-[#242424]">
-                      {item.hint || item.src}
-                    </code>{' '}
-                    to display it here.
+                    This {item.type === 'video' ? 'highlight reel' : 'event photograph'} isn&apos;t
+                    available in the gallery yet. Follow{' '}
+                    <span className="text-[#F5F2EC]">@antidotentertainment</span> on Instagram for
+                    the latest drops and recaps.
                   </p>
                 </div>
               )}

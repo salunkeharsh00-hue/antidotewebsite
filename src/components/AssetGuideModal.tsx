@@ -118,9 +118,10 @@ export function AssetGuideModal({ open, onClose }: AssetGuideModalProps) {
                     <Mail className="w-3.5 h-3.5" /> FORM BACKEND STATUS
                   </div>
                   <p className="text-xs text-[#858585]">
-                    Contact inquiries: {siteConfig.formBackend.contactEndpointUrl} via{' '}
-                    {siteConfig.formBackend.providerLabel}. Set the server environment variables
-                    to activate delivery. Team applications do not have a backend yet.
+                    Contact inquiries: {siteConfig.formBackend.contactEndpointUrl} · Team
+                    applications: {siteConfig.formBackend.applyEndpointUrl} via{' '}
+                    {siteConfig.formBackend.providerLabel}. Run both SQL schemas in Supabase and set
+                    the server environment variables to activate delivery.
                   </p>
                 </div>
               </div>
