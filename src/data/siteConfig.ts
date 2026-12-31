@@ -22,7 +22,7 @@ export const siteConfig = {
     whatsappUrl:
       'https://wa.me/919604019876?text=Hi%20Antidote%20Entertainment%2C%20I%27d%20like%20to%20enquire%20about%20an%20event.',
     whatsappCommunityUrl: 'https://wa.me/919604019876',
-    officeHours: 'Mon – Sat · 11:00 AM – 8:00 PM IST',
+    officeHours: '24x7',
     addressLine: 'Pune, Maharashtra, India',
   },
 
