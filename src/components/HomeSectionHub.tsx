@@ -70,7 +70,7 @@ export function HomeSectionHub() {
           </div>
 
           <div
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap lg:flex-nowrap shrink-0 gap-2"
             role="tablist"
             aria-label="Explore Antidote sections"
           >
@@ -83,7 +83,7 @@ export function HomeSectionHub() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`font-mono text-[11px] uppercase tracking-[0.16em] px-4 py-2.5 border transition-colors cursor-pointer ${
+                  className={`font-mono text-[11px] uppercase tracking-[0.15em] px-3.5 py-2.5 border transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#E63946] border-[#E63946] text-[#F5F2EC]'
                       : 'bg-[#151515] border-[#242424] text-[#858585] hover:text-[#F5F2EC] hover:border-[#F5F2EC]/40'
