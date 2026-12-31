@@ -3,11 +3,13 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
+import { BrandStoryModal } from './BrandStoryModal';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [brandStoryOpen, setBrandStoryOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -29,12 +31,9 @@ export function Navbar() {
     setMobileOpen(false);
   }, [location.pathname, location.hash]);
 
-  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = () => {
     setMobileOpen(false);
-    if (location.pathname === '/') {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setBrandStoryOpen(true);
   };
 
   useEffect(() => {
@@ -72,11 +71,11 @@ export function Navbar() {
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-18 sm:h-20 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link
-            to="/"
+          <button
+            type="button"
             onClick={handleLogoClick}
-            className="flex items-center gap-2.5 group shrink-0"
-            aria-label="Antidote Entertainment Home"
+            className="flex items-center gap-2.5 group shrink-0 cursor-pointer"
+            aria-label="Open Antidote brand story"
           >
             {!logoFailed ? (
               <img
@@ -99,7 +98,7 @@ export function Navbar() {
                 ENTERTAINMENT
               </span>
             </span>
-          </Link>
+          </button>
 
           {/* Desktop Nav */}
           <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
@@ -225,6 +224,8 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <BrandStoryModal open={brandStoryOpen} onClose={() => setBrandStoryOpen(false)} />
     </>
   );
 }
