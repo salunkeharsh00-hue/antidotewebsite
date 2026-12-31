@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Film, Instagram, Maximize2 } from 'lucide-react';
 import { instagramMedia, type InstagramMediaItem } from '../data/instagram';
 import { siteConfig } from '../data/siteConfig';
@@ -6,8 +6,39 @@ import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/Reveal';
 import { LightboxModal, type LightboxPayload } from '../components/LightboxModal';
 
+declare global {
+  interface Window {
+    instgrm?: {
+      Embeds?: {
+        process?: () => void;
+      };
+    };
+  }
+}
+
+const INSTAGRAM_EMBED_SCRIPT_ID = 'instagram-embed-script';
+
 export function InstagramSection() {
   const [selected, setSelected] = useState<LightboxPayload | null>(null);
+
+  useEffect(() => {
+    const processEmbeds = () => {
+      window.instgrm?.Embeds?.process?.();
+    };
+
+    const existingScript = document.getElementById(INSTAGRAM_EMBED_SCRIPT_ID);
+    if (existingScript) {
+      processEmbeds();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = INSTAGRAM_EMBED_SCRIPT_ID;
+    script.src = 'https://www.instagram.com/embed.js';
+    script.async = true;
+    script.onload = processEmbeds;
+    document.body.appendChild(script);
+  }, []);
 
   const openViewer = (item: InstagramMediaItem) => {
     setSelected({
@@ -53,6 +84,59 @@ export function InstagramSection() {
               FOLLOW US ON INSTAGRAM
               <ArrowUpRight className="w-4 h-4" />
             </a>
+          </div>
+        </Reveal>
+
+        {/* Official Live Instagram Profile Feed */}
+        <Reveal delay={0.04} className="mb-10 sm:mb-12">
+          <div className="bg-[#080808] border border-[#242424] p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#242424]">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F5F2EC]">
+                <span className="w-2 h-2 rounded-full bg-[#E63946]" />
+                LIVE FROM {siteConfig.instagramHandle}
+              </span>
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#858585] hover:text-[#E63946] transition-colors"
+              >
+                OPEN IN INSTAGRAM
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="flex justify-center overflow-hidden">
+              <blockquote
+                className="instagram-media w-full max-w-[540px]"
+                data-instgrm-permalink={`${siteConfig.instagramUrl}?utm_source=ig_embed&utm_campaign=loading`}
+                data-instgrm-version="14"
+                style={{
+                  background: '#151515',
+                  border: '1px solid #242424',
+                  margin: '0 auto',
+                  maxWidth: '540px',
+                  minWidth: '280px',
+                  width: '100%',
+                }}
+              >
+                <div className="p-6 text-center space-y-3">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#858585]">
+                    {siteConfig.instagramHandle}
+                  </p>
+                  <a
+                    href={`${siteConfig.instagramUrl}?utm_source=ig_embed&utm_campaign=loading`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#E63946] hover:text-[#F5F2EC] transition-colors"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    View Latest Posts &amp; Reels on Instagram
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </blockquote>
+            </div>
           </div>
         </Reveal>
 
