@@ -12,6 +12,7 @@ create table if not exists public.team_applications (
 );
 
 alter table public.team_applications enable row level security;
+revoke all on table public.team_applications from public, anon, authenticated;
 grant all on table public.team_applications to service_role;
 
 create table if not exists public.team_application_rate_limits (
@@ -24,6 +25,7 @@ create index if not exists team_application_rate_limits_window_started_at_idx
   on public.team_application_rate_limits (window_started_at);
 
 alter table public.team_application_rate_limits enable row level security;
+revoke all on table public.team_application_rate_limits from public, anon, authenticated;
 grant all on table public.team_application_rate_limits to service_role;
 
 create or replace function public.consume_team_application_rate_limit(p_ip_hash text)
