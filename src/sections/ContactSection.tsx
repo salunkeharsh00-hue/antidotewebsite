@@ -23,7 +23,7 @@ export function ContactSection() {
       : 'Event Management';
 
   return (
-    <section id="contact" className="bg-[#080808] py-14 sm:py-20">
+    <section id="contact" className="bg-[#141414] py-16 sm:py-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left info */}
@@ -141,7 +141,7 @@ export function ContactSection() {
           {/* Right Form */}
           <div className="lg:col-span-7">
             <Reveal delay={0.08}>
-              <div className="bg-[#151515] border border-[#242424] p-6 sm:p-10">
+              <div className="bg-[#0B0B0B] border border-[#262626] p-6 sm:p-10">
                 <ContactForm defaultInterest={defaultInterest} formContext="Homepage Contact" />
               </div>
             </Reveal>

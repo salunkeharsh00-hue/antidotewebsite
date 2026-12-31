@@ -49,7 +49,7 @@ export function HomeSectionHub() {
   );
 
   return (
-    <section id="explore" className="bg-[#080808] py-14 sm:py-20 border-b border-[#242424]">
+    <section id="explore" className="bg-[#080808] py-16 sm:py-24 border-b border-[#262626]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Header + Executive Underline Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#242424]">
@@ -104,7 +104,7 @@ export function HomeSectionHub() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="pt-8"
+            className="pt-10"
             role="tabpanel"
           >
             {activeTab === 'experiences' && (

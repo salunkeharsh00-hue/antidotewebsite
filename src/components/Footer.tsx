@@ -4,7 +4,7 @@ import { siteConfig } from '../data/siteConfig';
 
 export function Footer() {
   return (
-    <footer className="bg-[#080808] border-t border-[#242424] pt-16 pb-10">
+    <footer className="bg-[#060606] border-t border-[#E63946]/35 pt-16 pb-10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#242424]">
           {/* Brand */}

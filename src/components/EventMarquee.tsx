@@ -8,7 +8,7 @@ export function EventMarquee() {
   return (
     <>
       <div
-        className="border-y border-[#242424] bg-[#151515] py-3.5 overflow-hidden select-none"
+        className="border-y border-[#b82834] bg-[#E63946] py-3.5 overflow-hidden select-none"
         aria-label="Interactive event archive — click any event name to view photos and reels"
       >
         <div className="animate-marquee items-center gap-8 sm:gap-10">
@@ -20,12 +20,12 @@ export function EventMarquee() {
               <button
                 type="button"
                 onClick={() => setActiveEvent(event)}
-                className="font-mono text-xs uppercase tracking-[0.26em] text-[#F5F2EC]/85 hover:text-[#E63946] focus:text-[#E63946] underline decoration-transparent hover:decoration-[#E63946] underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
+                className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#F5F2EC] hover:text-[#080808] focus:text-[#080808] underline decoration-transparent hover:decoration-[#080808] underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
                 title={`View ${event.title} photos & reels`}
               >
                 {event.label}
               </button>
-              <span className="w-1.5 h-1.5 bg-[#E63946]" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#080808]/60" aria-hidden="true" />
             </div>
           ))}
         </div>

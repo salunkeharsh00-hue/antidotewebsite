@@ -16,14 +16,17 @@ const FEATURED_VENUES_AND_PARTNERS = [
 
 export function StatsSection() {
   return (
-    <section className="bg-[#0F0F0F] border-b border-[#242424]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-[#242424]">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E63946] mb-1">
-              01 / TRACK RECORD
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC]">
+    <section className="bg-[#141414] border-b border-[#262626]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 space-y-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-6 h-[2px] bg-[#E63946]" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E63946]">
+                01 / TRACK RECORD
+              </span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F5F2EC] leading-none">
               PROVEN SCALE ON GROUND.
             </h2>
           </div>
@@ -32,12 +35,12 @@ export function StatsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-[#242424]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {siteConfig.stats.map((stat, idx) => (
             <Reveal
               key={stat.id}
               delay={idx * 0.05}
-              className="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2"
+              className="p-6 sm:p-8 bg-[#0C0C0C] border border-[#262626] flex flex-col justify-between gap-4"
             >
               <div className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#F5F2EC]">
                 <AnimatedCounter
@@ -46,7 +49,7 @@ export function StatsSection() {
                   displayText={stat.displayText}
                 />
               </div>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-[#F5F2EC]">
                   {stat.label}
                 </p>
@@ -57,15 +60,15 @@ export function StatsSection() {
         </div>
 
         {/* Selected Venues & Partners Strip */}
-        <div className="mt-4 pt-6 border-t border-[#242424] flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#858585] shrink-0">
+        <div className="bg-[#0C0C0C] border border-[#262626] px-6 py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E63946] shrink-0">
             VENUES &amp; PARTNERS
           </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {FEATURED_VENUES_AND_PARTNERS.map((name) => (
               <span
                 key={name}
-                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F2EC]/70"
+                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F2EC]/75"
               >
                 {name}
               </span>
