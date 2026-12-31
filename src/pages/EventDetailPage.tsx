@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Images } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { MediaFrame } from '../components/MediaFrame';
-import { LightboxModal, type LightboxPayload } from '../components/LightboxModal';
+import { EventGalleryModal } from '../components/EventGalleryModal';
 import { eventProjects } from '../data/events';
+import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
 
 export function EventDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
+  const [activeGallery, setActiveGallery] = useState<MarqueeEvent | null>(null);
 
   const currentIndex = eventProjects.findIndex((p) => p.slug === slug);
   const project = currentIndex >= 0 ? eventProjects[currentIndex] : null;
@@ -30,6 +30,7 @@ export function EventDetailPage() {
   const prevProject =
     eventProjects[(currentIndex - 1 + eventProjects.length) % eventProjects.length];
   const nextProject = eventProjects[(currentIndex + 1) % eventProjects.length];
+  const galleryEvent = findMarqueeEventBySlug(project.slug);
 
   return (
     <>
@@ -49,7 +50,7 @@ export function EventDetailPage() {
           </Link>
 
           {/* Header */}
-          <div className="space-y-4 pb-10 border-b border-[#242424]">
+          <div className="space-y-5 pb-10 border-b border-[#242424]">
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-[0.2em]">
               <span className="text-[#E63946]">{project.categoryDisplay}</span>
               <span className="text-[#858585]">·</span>
@@ -61,39 +62,22 @@ export function EventDetailPage() {
             <p className="text-base sm:text-xl text-[#858585] max-w-3xl leading-relaxed">
               {project.shortDesc}
             </p>
-          </div>
 
-          {/* Cover & Video Trigger */}
-          <div className="mt-10 relative">
-            <MediaFrame
-              src={project.coverImage}
-              alt={project.name}
-              label={project.name}
-              hint={project.coverHint}
-              variant={project.variant}
-              aspectClass="aspect-[16/9]"
-            />
-            {project.videoUrl && (
-              <button
-                type="button"
-                onClick={() =>
-                  setLightbox({
-                    type: 'video',
-                    src: project.videoUrl!,
-                    poster: project.coverImage,
-                    title: `${project.name} — Event Highlight`,
-                    tag: project.categoryDisplay,
-                    hint: project.videoHint,
-                  })
-                }
-                className="mt-4 sm:mt-0 sm:absolute sm:bottom-6 sm:right-6 inline-flex items-center gap-2.5 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer"
-              >
-                <Play className="w-4 h-4" /> PLAY EVENT HIGHLIGHT VIDEO
-              </button>
+            {galleryEvent && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveGallery(galleryEvent)}
+                  className="inline-flex items-center gap-2.5 bg-[#E63946] hover:bg-[#c92a37] text-[#F5F2EC] font-mono text-xs uppercase tracking-[0.18em] px-6 py-3.5 transition-colors cursor-pointer"
+                >
+                  <Images className="w-4 h-4" />
+                  VIEW EVENT PHOTOS &amp; REELS
+                </button>
+              </div>
             )}
           </div>
 
-          {/* Editable Event Spec Grid */}
+          {/* Event Spec Grid */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#242424]">
             {[
               { label: 'DATE', value: project.details.date },
@@ -157,47 +141,8 @@ export function EventDetailPage() {
             </div>
           </div>
 
-          {/* Image Gallery */}
-          <div className="mt-14 space-y-6">
-            <h2 className="font-display text-3xl uppercase tracking-tight text-[#F5F2EC]">
-              EVENT GALLERY
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {project.gallery.map((item) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  onClick={() =>
-                    setLightbox({
-                      type: 'image',
-                      src: item.src,
-                      title: `${project.name} — ${item.caption}`,
-                      tag: project.categoryDisplay,
-                      hint: item.hint,
-                    })
-                  }
-                  className="text-left group relative cursor-pointer"
-                >
-                  <MediaFrame
-                    src={item.src}
-                    alt={item.caption}
-                    label={item.caption}
-                    hint={item.hint}
-                    variant={project.variant}
-                    aspectClass="aspect-[16/10]"
-                    zoomOnHover
-                  >
-                    <span className="absolute top-3 right-3 z-10 w-8 h-8 bg-[#080808]/85 border border-[#242424] group-hover:bg-[#E63946] flex items-center justify-center transition-colors">
-                      <Maximize2 className="w-3.5 h-3.5 text-[#F5F2EC]" />
-                    </span>
-                  </MediaFrame>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Prev / Next Navigation */}
-          <div className="mt-16 pt-8 border-t border-[#242424] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="mt-12 pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <Link
               to={`/work/${prevProject.slug}`}
               className="p-5 bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors flex items-center gap-4"
@@ -227,7 +172,11 @@ export function EventDetailPage() {
         </div>
       </article>
 
-      <LightboxModal item={lightbox} onClose={() => setLightbox(null)} />
+      <EventGalleryModal
+        event={activeGallery}
+        onSelectEvent={setActiveGallery}
+        onClose={() => setActiveGallery(null)}
+      />
     </>
   );
 }

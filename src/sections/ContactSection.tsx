@@ -32,7 +32,7 @@ export function ContactSection() {
               <div className="inline-flex items-center gap-3 mb-3">
                 <span className="w-6 h-[2px] bg-[#E63946]" />
                 <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
-                  10 / CONTACT US
+                  09 / CONTACT US
                 </span>
               </div>
               <h2 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.94] text-[#F5F2EC]">

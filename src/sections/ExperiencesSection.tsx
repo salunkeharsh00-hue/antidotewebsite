@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { experienceCategories } from '../data/experiences';
-import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/Reveal';
 
 export function ExperiencesSection() {
@@ -31,8 +30,8 @@ export function ExperiencesSection() {
           </div>
         </Reveal>
 
-        {/* Asymmetric Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 auto-rows-[290px] sm:auto-rows-[320px]">
+        {/* Clean Editorial Bento Grid (no media frames) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
           {experienceCategories.map((cat, idx) => (
             <Reveal
               key={cat.id}
@@ -41,41 +40,25 @@ export function ExperiencesSection() {
             >
               <Link
                 to={`/experiences#${cat.slug}`}
-                className="block w-full h-full relative overflow-hidden border border-[#242424] hover:border-[#E63946] transition-colors"
+                className="flex flex-col justify-between gap-10 w-full h-full min-h-[210px] sm:min-h-[230px] p-6 sm:p-7 bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors"
               >
-                <MediaFrame
-                  src={cat.image}
-                  alt={cat.title}
-                  label={cat.title}
-                  hint={cat.placeholderHint}
-                  variant={cat.variant}
-                  aspectClass="h-full w-full"
-                  className="border-0"
-                  zoomOnHover
-                  showCornerTag={false}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-[#080808]/20 transition-opacity duration-300 group-hover:via-[#080808]/45" />
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.2em] text-[#E63946] bg-[#080808] px-2.5 py-1 border border-[#242424]">
+                    {cat.number}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#858585] group-hover:text-[#E63946] transition-colors">
+                    EXPLORE <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
 
-                  <div className="absolute inset-0 p-6 sm:p-7 flex flex-col justify-between z-10">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs tracking-[0.2em] text-[#E63946] bg-[#080808]/85 px-2.5 py-1 border border-[#242424]">
-                        {cat.number}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5F2EC] opacity-80 group-hover:opacity-100 group-hover:text-[#E63946] transition-all">
-                        EXPLORE <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC] leading-tight">
-                        {cat.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#F5F2EC]/75 line-clamp-2 max-w-md">
-                        {cat.shortDesc}
-                      </p>
-                    </div>
-                  </div>
-                </MediaFrame>
+                <div className="space-y-2">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors leading-tight">
+                    {cat.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#858585] leading-relaxed max-w-md">
+                    {cat.shortDesc}
+                  </p>
+                </div>
               </Link>
             </Reveal>
           ))}

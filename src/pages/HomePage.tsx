@@ -8,7 +8,6 @@ import { ExperiencesSection } from '../sections/ExperiencesSection';
 import { FeaturedEventsSection } from '../sections/FeaturedEventsSection';
 import { WhyAntidoteSection } from '../sections/WhyAntidoteSection';
 import { PartnershipsSection } from '../sections/PartnershipsSection';
-import { InstagramSection } from '../sections/InstagramSection';
 import { CommunitySection } from '../sections/CommunitySection';
 import { FaqSection } from '../sections/FaqSection';
 import { ContactSection } from '../sections/ContactSection';
@@ -37,7 +36,6 @@ export function HomePage() {
       <FeaturedEventsSection />
       <WhyAntidoteSection />
       <PartnershipsSection />
-      <InstagramSection />
       <CommunitySection />
       <FaqSection />
       <ContactSection />

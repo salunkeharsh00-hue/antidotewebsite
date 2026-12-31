@@ -36,7 +36,7 @@ export function CommunitySection() {
               <div className="inline-flex items-center gap-3">
                 <span className="w-6 h-[2px] bg-[#E63946]" />
                 <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
-                  08 / JOIN OUR COMMUNITY
+                  07 / JOIN OUR COMMUNITY
                 </span>
               </div>
               <h2 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-[#F5F2EC] leading-[0.95]">

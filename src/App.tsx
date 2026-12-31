@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { EventMarquee } from './components/EventMarquee';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
@@ -52,6 +53,12 @@ function AnimatedRoutes() {
   );
 }
 
+function PageMarquee() {
+  const { pathname } = useLocation();
+  if (pathname === '/') return null;
+  return <EventMarquee />;
+}
+
 export function App() {
   return (
     <ErrorBoundary>
@@ -67,6 +74,7 @@ export function App() {
           <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F2EC]">
             <Navbar />
             <AnimatedRoutes />
+            <PageMarquee />
             <Footer />
           </div>
         </BrowserRouter>

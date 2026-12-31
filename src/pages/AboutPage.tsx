@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeader } from '../components/PageHeader';
-import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/Reveal';
 import { StatsSection } from '../sections/StatsSection';
 import { timelineMilestones } from '../data/team';
@@ -24,41 +23,30 @@ export function AboutPage() {
       {/* Editorial Story */}
       <section className="bg-[#080808] py-16 sm:py-24 border-b border-[#242424]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <Reveal className="lg:col-span-6">
-              <MediaFrame
-                src="/media-assets/about/about-hero.webp"
-                alt="Antidote Entertainment live crowd and crew"
-                label="Antidote Crew & Live Production"
-                hint="public/media-assets/about/about-hero.webp"
-                aspectClass="aspect-[4/3]"
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <Reveal className="lg:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
+                WHO WE ARE &amp; WHAT WE DO
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F5F2EC] mt-2">
+                BUILT FOR LIVE CULTURE IN PUNE.
+              </h2>
             </Reveal>
 
-            <div className="lg:col-span-6 space-y-6">
-              <Reveal delay={0.06}>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
-                  WHO WE ARE &amp; WHAT WE DO
-                </p>
-                <h2 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F5F2EC] mt-2">
-                  BUILT FOR LIVE CULTURE IN PUNE.
-                </h2>
-              </Reveal>
-              <Reveal delay={0.12}>
-                <p className="text-base text-[#858585] leading-relaxed">
-                  Antidote Entertainment exists to bridge creative direction with relentless
-                  on-ground execution. From large-format Holi and Navratri celebrations drawing
-                  thousands of attendees to college freshers nights, rooftop sundowners, and
-                  underground club concepts, we engineer moments people carry with them long after
-                  the house lights turn on.
-                </p>
-                <p className="text-base text-[#858585] leading-relaxed mt-4">
-                  Every production is treated as an original cultural drop—combining sound, light,
-                  campus communities, creators, artists, and sponsor storytelling into one cohesive
-                  experience.
-                </p>
-              </Reveal>
-            </div>
+            <Reveal delay={0.1} className="lg:col-span-7 space-y-4">
+              <p className="text-base sm:text-lg text-[#858585] leading-relaxed">
+                Antidote Entertainment exists to bridge creative direction with relentless
+                on-ground execution. From large-format Holi and Navratri celebrations drawing
+                thousands of attendees to college freshers nights, rooftop sundowners, and
+                underground club concepts, we engineer moments people carry with them long after
+                the house lights turn on.
+              </p>
+              <p className="text-base sm:text-lg text-[#858585] leading-relaxed">
+                Every production is treated as an original cultural drop—combining sound, light,
+                campus communities, creators, artists, and sponsor storytelling into one cohesive
+                experience.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -162,7 +150,7 @@ export function AboutPage() {
       <section className="bg-[#080808] py-16 sm:py-24 border-b border-[#242424]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5 space-y-5">
+            <div className="lg:col-span-5 space-y-4">
               <Reveal>
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#E63946]">
                   OUR JOURNEY
@@ -170,15 +158,11 @@ export function AboutPage() {
                 <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-tight text-[#F5F2EC]">
                   MILESTONES &amp; EVOLUTION.
                 </h2>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <MediaFrame
-                  src="/media-assets/about/about-story.webp"
-                  alt="Antidote Entertainment stage and audience"
-                  label="Festival Stage & Production"
-                  hint="public/media-assets/about/about-story.webp"
-                  aspectClass="aspect-[4/3]"
-                />
+                <p className="text-sm sm:text-base text-[#858585] leading-relaxed pt-2 max-w-md">
+                  From campus nights to 6,000+ attendee cultural IPs and underground nightlife
+                  takeovers across Pune. Use the revolving event bar below to open photos and reels
+                  from each chapter.
+                </p>
               </Reveal>
             </div>
 

@@ -1,26 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Play, Images } from 'lucide-react';
-import { eventProjects, type EventProject } from '../data/events';
-import { MediaFrame } from '../components/MediaFrame';
+import { ArrowUpRight, Images } from 'lucide-react';
+import { eventProjects } from '../data/events';
+import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
 import { Reveal } from '../components/Reveal';
-import { LightboxModal, type LightboxPayload } from '../components/LightboxModal';
+import { EventGalleryModal } from '../components/EventGalleryModal';
 
 export function FeaturedEventsSection() {
-  const [activeMedia, setActiveMedia] = useState<LightboxPayload | null>(null);
+  const [activeGallery, setActiveGallery] = useState<MarqueeEvent | null>(null);
   const featured = eventProjects.slice(0, 5);
-
-  const openHighlight = (event: EventProject) => {
-    setActiveMedia({
-      type: event.videoUrl ? 'video' : 'image',
-      src: event.videoUrl || event.coverImage,
-      poster: event.coverImage,
-      title: event.name,
-      tag: `${event.categoryDisplay} · ${event.year}`,
-      caption: event.shortDesc,
-      hint: event.videoHint || event.coverHint,
-    });
-  };
 
   return (
     <section className="bg-[#080808] py-20 sm:py-28 border-b border-[#242424]">
@@ -56,54 +44,38 @@ export function FeaturedEventsSection() {
                 : idx === 1
                 ? 'lg:col-span-5'
                 : 'lg:col-span-4';
+            const galleryEvent = findMarqueeEventBySlug(event.slug);
 
             return (
               <Reveal key={event.slug} delay={idx * 0.06} className={`${spanClass} group`}>
-                <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946]/80 transition-colors flex flex-col">
-                  <div className="relative">
-                    <MediaFrame
-                      src={event.coverImage}
-                      alt={event.name}
-                      label={event.name}
-                      hint={event.coverHint}
-                      variant={event.variant}
-                      aspectClass={idx < 2 ? 'aspect-[16/10]' : 'aspect-[4/3]'}
-                      className="border-0 border-b border-[#242424]"
-                      zoomOnHover
-                    />
-                    <button
-                      type="button"
-                      onClick={() => openHighlight(event)}
-                      className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 bg-[#080808]/90 hover:bg-[#E63946] text-[#F5F2EC] border border-[#242424] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
-                    >
-                      {event.videoUrl ? (
-                        <>
-                          <Play className="w-3 h-3" /> Highlight
-                        </>
-                      ) : (
-                        <>
-                          <Images className="w-3 h-3" /> Gallery
-                        </>
-                      )}
-                    </button>
+                <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946]/80 transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+                      <span className="text-[#E63946]">{event.categoryDisplay}</span>
+                      <span className="text-[#858585]">{event.year}</span>
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC] group-hover:text-[#E63946] transition-colors">
+                      {event.name}
+                    </h3>
+                    <p className="text-sm text-[#858585] leading-relaxed">{event.shortDesc}</p>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
-                        <span className="text-[#E63946]">{event.categoryDisplay}</span>
-                        <span className="text-[#858585]">{event.year}</span>
-                      </div>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#F5F2EC]">
-                        {event.name}
-                      </h3>
-                      <p className="text-sm text-[#858585] leading-relaxed">{event.shortDesc}</p>
-                    </div>
+                  <div className="pt-4 border-t border-[#242424] flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] text-[#858585]">
+                      {event.milestoneTag}
+                    </span>
 
-                    <div className="pt-4 border-t border-[#242424] flex items-center justify-between">
-                      <span className="font-mono text-[11px] text-[#858585]">
-                        {event.milestoneTag}
-                      </span>
+                    <div className="flex items-center gap-4">
+                      {galleryEvent && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveGallery(galleryEvent)}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#E63946] hover:text-[#F5F2EC] transition-colors cursor-pointer"
+                        >
+                          <Images className="w-3.5 h-3.5" />
+                          Photos
+                        </button>
+                      )}
                       <Link
                         to={`/work/${event.slug}`}
                         className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F2EC] hover:text-[#E63946] transition-colors"
@@ -119,7 +91,11 @@ export function FeaturedEventsSection() {
         </div>
       </div>
 
-      <LightboxModal item={activeMedia} onClose={() => setActiveMedia(null)} />
+      <EventGalleryModal
+        event={activeGallery}
+        onSelectEvent={setActiveGallery}
+        onClose={() => setActiveGallery(null)}
+      />
     </section>
   );
 }

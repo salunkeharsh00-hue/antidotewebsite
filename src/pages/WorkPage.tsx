@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, Images } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { PageHeader } from '../components/PageHeader';
-import { MediaFrame } from '../components/MediaFrame';
 import { Reveal } from '../components/Reveal';
-import { LightboxModal, type LightboxPayload } from '../components/LightboxModal';
+import { EventGalleryModal } from '../components/EventGalleryModal';
 import { eventProjects, filterCategories, type EventFilterCategory } from '../data/events';
+import { findMarqueeEventBySlug, type MarqueeEvent } from '../data/instagram';
 
 export function WorkPage() {
   const [activeFilter, setActiveFilter] = useState<EventFilterCategory>('All');
-  const [lightbox, setLightbox] = useState<LightboxPayload | null>(null);
+  const [activeGallery, setActiveGallery] = useState<MarqueeEvent | null>(null);
 
   const filteredProjects =
     activeFilter === 'All'
@@ -27,7 +27,7 @@ export function WorkPage() {
       <PageHeader
         eyebrow="OUR WORK / PORTFOLIO"
         headline="THE MOMENTS WE CREATED."
-        description="Filter across our festival IPs, campus productions, concerts, nightlife takeovers, and brand collaborations. Select any project for the full case study."
+        description="Filter across our festival IPs, campus productions, concerts, nightlife takeovers, and brand collaborations. Select any project for its case study or click Photos to view Instagram media."
       />
 
       <section className="bg-[#080808] py-14 sm:py-20 min-h-[60vh]">
@@ -53,80 +53,66 @@ export function WorkPage() {
             })}
           </div>
 
-          {/* Grid */}
+          {/* Editorial Grid (photos moved to revolving bar & modal) */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.slug} delay={idx * 0.05}>
-                <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors flex flex-col group">
-                  <div className="relative">
-                    <Link to={`/work/${project.slug}`} className="block">
-                      <MediaFrame
-                        src={project.coverImage}
-                        alt={project.name}
-                        label={project.name}
-                        hint={project.coverHint}
-                        variant={project.variant}
-                        aspectClass="aspect-[4/3]"
-                        className="border-0 border-b border-[#242424]"
-                        zoomOnHover
-                      />
-                    </Link>
-
-                    {project.videoUrl && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLightbox({
-                            type: 'video',
-                            src: project.videoUrl!,
-                            poster: project.coverImage,
-                            title: `${project.name} — Highlight Video`,
-                            tag: project.categoryDisplay,
-                            caption: project.shortDesc,
-                            hint: project.videoHint,
-                          })
-                        }
-                        className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 bg-[#080808]/90 hover:bg-[#E63946] text-[#F5F2EC] border border-[#242424] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
-                      >
-                        <Play className="w-3 h-3" /> Play Highlight
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                    <div className="space-y-2.5">
+            {filteredProjects.map((project, idx) => {
+              const galleryEvent = findMarqueeEventBySlug(project.slug);
+              return (
+                <Reveal key={project.slug} delay={idx * 0.04}>
+                  <article className="h-full bg-[#151515] border border-[#242424] hover:border-[#E63946] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-8 group">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
                         <span className="text-[#E63946]">{project.category}</span>
                         <span className="text-[#858585]">{project.year}</span>
                       </div>
                       <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F2EC]">
-                        <Link to={`/work/${project.slug}`} className="hover:text-[#E63946] transition-colors">
+                        <Link
+                          to={`/work/${project.slug}`}
+                          className="hover:text-[#E63946] transition-colors"
+                        >
                           {project.name}
                         </Link>
                       </h2>
                       <p className="text-sm text-[#858585] leading-relaxed">{project.shortDesc}</p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#242424] flex items-center justify-between">
-                      <span className="font-mono text-[11px] text-[#858585] truncate pr-3">
+                    <div className="pt-4 border-t border-[#242424] flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono text-[11px] text-[#858585] truncate pr-2">
                         {project.milestoneTag}
                       </span>
-                      <Link
-                        to={`/work/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F2EC] hover:text-[#E63946] shrink-0 transition-colors"
-                      >
-                        OPEN <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
+
+                      <div className="flex items-center gap-4 shrink-0">
+                        {galleryEvent && (
+                          <button
+                            type="button"
+                            onClick={() => setActiveGallery(galleryEvent)}
+                            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#E63946] hover:text-[#F5F2EC] transition-colors cursor-pointer"
+                          >
+                            <Images className="w-3.5 h-3.5" />
+                            Photos
+                          </button>
+                        )}
+                        <Link
+                          to={`/work/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F5F2EC] hover:text-[#E63946] transition-colors"
+                        >
+                          OPEN <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <LightboxModal item={lightbox} onClose={() => setLightbox(null)} />
+      <EventGalleryModal
+        event={activeGallery}
+        onSelectEvent={setActiveGallery}
+        onClose={() => setActiveGallery(null)}
+      />
     </>
   );
 }
